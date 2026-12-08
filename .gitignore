@@ -1,0 +1,7 @@
+# Exclude local backup snapshots and runtime upload/log artifacts
+backups/
+backend/logs/*.log
+backend/uploads/*
+!backend/uploads/.htaccess
+.DS_Store
+Thumbs.db

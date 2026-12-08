@@ -1,0 +1,4 @@
+logs/*.log
+uploads/*
+!uploads/.htaccess
+database/*.bak

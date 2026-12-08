@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital House Tax System | National Municipal Property Tax Management Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- Official Government Accessibility & Prototype Notice Strip -->
+  <div class="gov-utility-bar no-print">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span data-i18n="utilityNotice">🏛️ Official Municipal Prototype &bull; Sandbox Payment &amp; Demo Data Mode</span>
+      </div>
+      <div class="utility-right">
+        <div class="a11y-controls" role="group" aria-label="Accessibility controls">
+          <button type="button" class="a11y-btn" id="fontDecBtn" title="Decrease font size">A-</button>
+          <button type="button" class="a11y-btn" id="fontResetBtn" title="Reset font size">A</button>
+          <button type="button" class="a11y-btn" id="fontIncBtn" title="Increase font size">A+</button>
+          <button type="button" class="a11y-btn" id="contrastToggleBtn" title="Toggle high contrast" data-i18n="contrastBtn">Contrast</button>
+        </div>
+        <div class="utility-lang">
+          <label for="globalLangSelect" data-i18n="languageLabel">Language</label>
+          <select id="globalLangSelect" class="lang-select-sm" aria-label="Select Language"></select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Loading Indicator -->
+  <div id="loadingBar" class="loading-bar hidden no-print" role="status" aria-live="polite">
+    <div class="loading-spinner"></div>
+    <span data-i18n="loadingMsg">Processing municipal record...</span>
+  </div>
+
+  <!-- =====================================================================
+       SCREEN 0: INDIA-WIDE PUBLIC MUNICIPAL PROPERTY TAX PORTAL HOMEPAGE
+       ===================================================================== -->
+  <div id="publicPortalShell" class="public-shell no-print">
+    <!-- Official Public Top Header -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="municipal-crest" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="42" height="42">
+              <circle cx="32" cy="32" r="30" fill="#0f294a" stroke="#f59e0b" stroke-width="3"/>
+              <path d="M16 46h32v4H16zm4-20h4v18h-4zm10 0h4v18h-4zm10 0h4v18h-4zM14 24l18-10 18 10v3H14z" fill="#f8fafc"/>
+            </svg>
+          </div>
+          <div>
+            <h1 data-i18n="appTitle">Digital House Tax System</h1>
+            <p class="subtitle" data-i18n="nationalPortalSubtitle">National Municipal Property Tax Management &amp; Citizen Services Portal</p>
+          </div>
+        </div>
+
+        <div class="topbar-right pub-header-controls">
+          <div class="pub-select-wrap">
+            <label for="pubStateSelect" data-i18n="selectStateLabel">State</label>
+            <select id="pubStateSelect" class="lang-select-sm" aria-label="Select State"></select>
+          </div>
+          <div class="pub-select-wrap">
+            <label for="pubJurisdictionSelect" data-i18n="selectUlbLabel">Municipality</label>
+            <select id="pubJurisdictionSelect" class="lang-select-sm" aria-label="Select Municipal Corporation"></select>
+          </div>
+          <button type="button" id="pubCitizenLoginBtn" class="btn btn-primary btn-sm" data-i18n="citizenLoginBtn">Citizen Login</button>
+          <button type="button" id="pubOfficerLoginBtn" class="btn btn-outline btn-sm" data-i18n="officerLoginBtn">Officer Login</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 11-Section Primary Government Navigation -->
+    <nav class="navbar pub-navbar" aria-label="Public portal navigation">
+      <div class="container nav-inner">
+        <div class="nav-tabs" id="pubNavTabs">
+          <button type="button" class="nav-tab pub-nav-tab active" data-pub-tab="home" data-i18n="pubNavHome">Home</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="about" data-i18n="pubNavAbout">About Us</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="property-tax" data-i18n="pubNavPropTax">Property Tax</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="services" data-i18n="pubNavServices">Online Services</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="calculator" data-i18n="pubNavCalculator">Tax Calculator</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="payments" data-i18n="pubNavPayments">Payments</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="notices" data-i18n="pubNavNotices">Notices</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="citizen-services" data-i18n="pubNavCitizen">Citizen Services</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="reports" data-i18n="pubNavReports">Reports</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="help" data-i18n="pubNavHelp">Help &amp; Support</button>
+          <button type="button" class="nav-tab pub-nav-tab" data-pub-tab="contact" data-i18n="pubNavContact">Contact Us</button>
+        </div>
+        <div id="dbStatusPublic" class="db-pill">Checking backend...</div>
+      </div>
+    </nav>
+
+    <main class="container main-content">
+      <div id="pubToast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- PUBLIC TAB 1: HOME -->
+      <section id="pub-tab-home" class="tab-panel active">
+        <!-- Section 1: Hero -->
+        <div class="pub-hero-card">
+          <div class="pub-hero-text">
+            <span class="dept-kicker" data-i18n="pubHeroKicker">Pan-India Configurable ULB E-Governance Prototype</span>
+            <h2 data-i18n="pubHeroHeading">Digital Municipal Property Tax Services</h2>
+            <p data-i18n="pubHeroDesc">Access jurisdiction-specific property assessment, self-assessment calculation, verified payment receipts, public notices, and citizen grievance redressal across Indian urban local bodies.</p>
+            <div class="pub-hero-actions">
+              <button type="button" class="btn btn-primary" data-pub-jump="quickSearchSection" data-i18n="heroBtnSearch">Search Property ID</button>
+              <button type="button" class="btn btn-success" data-pub-nav="payments" data-i18n="heroBtnPay">Pay Property Tax</button>
+              <button type="button" class="btn btn-outline-light" data-pub-nav="calculator" data-i18n="heroBtnCalc">Calculate Property Tax</button>
+              <button type="button" class="btn btn-outline-light" id="heroRegisterPropBtn" data-i18n="heroBtnReg">Register Property</button>
+            </div>
+          </div>
+          <div class="pub-hero-context card">
+            <h4 data-i18n="selectedUlbCardTitle">Selected Jurisdiction Profile</h4>
+            <div id="pubActiveJurCard" class="pub-jur-summary">Loading jurisdiction rules...</div>
+          </div>
+        </div>
+
+        <!-- Section 2: Important Services (8 Key Modules) -->
+        <div class="pub-section-block">
+          <div class="section-header">
+            <div>
+              <h3 data-i18n="pubImportantTitle">Important Citizen &amp; Municipal Services</h3>
+              <p data-i18n="pubImportantSub">Direct gateway to core assessment, payment verification, receipt download, and appeal services.</p>
+            </div>
+          </div>
+          <div class="pub-grid-4">
+            <article class="card pub-service-tile">
+              <h4 data-i18n="srvPropRegTitle">Property Registration</h4>
+              <p class="muted" data-i18n="srvPropRegDesc">Submit built-up area, ward, zone, and documents for municipal property assessment.</p>
+              <button type="button" class="btn btn-sm btn-outline" data-open-auth="citizen" data-i18n="proceedCitizenBtn">Citizen Login &rarr;</button>
+            </article>
+            <article class="card pub-service-tile">
+              <h4 data-i18n="srvTaxAssessTitle">Property Tax Assessment</h4>
+              <p class="muted" data-i18n="srvTaxAssessDesc">Compute tax transparently under UAV, Capital Value (CV), or ARV methodology.</p>
+              <button type="button" class="btn btn-sm btn-outline" data-pub-nav="calculator" data-i18n="openCalculatorBtn">Open Calculator &rarr;</button>
+            </article>
+            <article class="card pub-service-tile">
+              <h4 data-i18n="srvOnlinePayTitle">Online Tax Payment</h4>
+              <p class="muted" data-i18n="srvOnlinePayDesc">Settle annual demand through verified sandbox or authorized municipal counters.</p>
+              <button type="button" class="btn btn-sm btn-outline" data-pub-nav="payments" data-i18n="openPaymentsBtn">Go to Payments &rarr;</button>
+            </article>
+            <article class="card pub-service-tile">
+              <h4 data-i18n="srvReceiptTitle">Download &amp; Verify Receipt</h4>
+              <p class="muted" data-i18n="srvReceiptDesc">Verify SHA-256 stamped receipts or download official copies after sign-in.</p>
+              <button type="button" class="btn btn-sm btn-outline" data-pub-nav="payments" data-i18n="verifyReceiptBtn">Verify Receipt &rarr;</button>
+            </article>
+            <article class="card pub-service-tile">
+              <h4 data-i18n="srvDuesTitle">Check Outstanding Dues</h4>
+              <p class="muted" data-i18n="srvDuesDesc">Privacy-protected demand lookup by Property ID or Assessment Number.</p>
+              <button type="button" class="btn btn-sm btn-outline" data-pub-jump="quickSearchSection" data-i18n="lookupNowBtn">Lookup Now &rarr;</button>
+            </article>
+            <article class="card pub-service-tile">
+              <h4 data-i18n="srvTrackTitle">Application Tracking</h4>
+              <p class="muted" data-i18n="srvTrackDesc">Track mutation, correction, grievance, or helpdesk ticket progress online.</p>
+              <button type="button" class="btn btn-sm btn-outline" data-pub-jump="quickSearchSection" data-i18n="trackStatusBtn">Track Status &rarr;</button>
+            </article>
+            <article class="card pub-service-tile">
+              <h4 data-i18n="srvGrievanceTitle">Grievance Registration</h4>
+              <p class="muted" data-i18n="srvGrievanceDesc">Raise service complaints or tax correction requests via Citizen Portal.</p>
+              <button type="button" class="btn btn-sm btn-outline" data-open-auth="citizen" data-i18n="fileRequestBtn">File Request &rarr;</button>
+            </article>
+            <article class="card pub-service-tile">
+              <h4 data-i18n="srvAppealTitle">Assessment Appeal</h4>
+              <p class="muted" data-i18n="srvAppealDesc">File formal assessment objections and track appellate speaking orders.</p>
+              <button type="button" class="btn btn-sm btn-outline" data-pub-nav="citizen-services" data-i18n="viewProcessBtn">View Process &rarr;</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Section 3: Privacy-Safe Quick Property / Application Search -->
+        <div id="quickSearchSection" class="card pub-section-block">
+          <div class="card-header">
+            <div>
+              <h3 data-i18n="quickSearchTitle">Quick Property, Assessment &amp; Application Lookup</h3>
+              <p class="muted" style="margin:2px 0 0;" data-i18n="quickSearchSub">Enter a Property ID (e.g., HTX-2026-102), Assessment Number (e.g., ASS-HTX-2026-102), Application No (APP-2026-301), or Helpdesk Ticket (TKT-2026-1001). Owner phone, email &amp; address remain masked.</p>
+            </div>
+          </div>
+          <form id="pubQuickSearchForm" class="lookup-row" style="margin-top:10px;">
+            <input type="text" id="pubQuickSearchInput" placeholder="e.g., HTX-2026-102, ASS-HTX-2026-102, APP-2026-301, or TKT-2026-1001" required />
+            <button type="submit" class="btn btn-primary" data-i18n="searchLookupBtn">Search Record</button>
+          </form>
+          <div id="pubQuickSearchResult" class="payment-summary hidden" style="margin-top: 14px;"></div>
+        </div>
+
+        <!-- Section 4 & 5: Latest Verified Announcements + Online Services Highlight -->
+        <div class="dashboard-split pub-section-block">
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="latestAnnouncementsTitle">Latest Announcements &amp; Circulars</h3>
+              <button type="button" class="btn-link" data-pub-nav="notices" data-i18n="viewAllNoticesBtn">All Notices &rarr;</button>
+            </div>
+            <div id="pubHomeNoticesList" class="pub-notices-feed"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="pubOnlineServicesCardTitle">State &amp; ULB Service Portals</h3>
+              <button type="button" class="btn-link" data-pub-nav="services" data-i18n="allServicesBtn">Explore Services &rarr;</button>
+            </div>
+            <p class="muted" data-i18n="pubOnlineServicesCardDesc">Each Indian Municipal Corporation configures independent assessment methodologies, zones, cesses, and rebate deadlines without overwriting historical assessments.</p>
+            <div class="pub-quick-links">
+              <button type="button" class="btn btn-outline btn-sm" data-pub-nav="property-tax" data-i18n="compareMethodsBtn">Compare CV / UAV / ARV Rules</button>
+              <button type="button" class="btn btn-outline btn-sm" data-pub-nav="help" data-i18n="raiseTicketBtn">Helpdesk &amp; Guides</button>
+              <button type="button" class="btn btn-outline btn-sm" data-open-auth="officer" data-i18n="staffPortalBtn">Municipal Staff Portal</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 6: How It Works -->
+        <div class="card pub-section-block">
+          <h3 data-i18n="howItWorksTitle">How Property Tax Assessment &amp; Collection Works</h3>
+          <div class="pub-steps-row">
+            <div class="pub-step-box"><span>1</span><strong data-i18n="stepReg">Registration</strong><p>Owner &amp; property details filed under selected ULB.</p></div>
+            <div class="pub-step-box"><span>2</span><strong data-i18n="stepAssess">Assessment</strong><p>Computed via ULB rule version (UAV / CV / ARV).</p></div>
+            <div class="pub-step-box"><span>3</span><strong data-i18n="stepVerify">Verification</strong><p>Inspector field check &amp; Municipal Officer approval.</p></div>
+            <div class="pub-step-box"><span>4</span><strong data-i18n="stepDemand">Tax Demand</strong><p>Version-pinned annual demand notice generated.</p></div>
+            <div class="pub-step-box"><span>5</span><strong data-i18n="stepPay">Payment</strong><p>Verified online sandbox or Cashier counter settlement.</p></div>
+            <div class="pub-step-box"><span>6</span><strong data-i18n="stepReceipt">Receipt</strong><p>SHA-256 stamped receipt issued &amp; reconciled.</p></div>
+          </div>
+        </div>
+
+        <!-- Section 7: Real Database-Driven Statistics -->
+        <div class="pub-section-block">
+          <div class="section-header">
+            <div>
+              <h3 data-i18n="pubStatsTitle">Portal Operational Statistics (Live Database Records)</h3>
+              <p data-i18n="pubStatsSub">Live aggregated counts from configured demo/database records — never hardcoded official government figures.</p>
+            </div>
+            <span class="badge badge-demo" data-i18n="demoDatasetTag">Prototype / Database Aggregates</span>
+          </div>
+          <div class="kpi-grid-6" id="pubStatsGrid">
+            <article class="kpi-card"><span class="kpi-label" data-i18n="kpiTotalProperties">Total Properties</span><strong class="kpi-value" id="pubStatProps">0</strong></article>
+            <article class="kpi-card kpi-indigo"><span class="kpi-label" data-i18n="kpiTotalAssessed">Total Demand Assessed</span><strong class="kpi-value" id="pubStatAssessed">₹0</strong></article>
+            <article class="kpi-card kpi-success"><span class="kpi-label" data-i18n="kpiCollected">Total Collected</span><strong class="kpi-value" id="pubStatCollected">₹0</strong></article>
+            <article class="kpi-card kpi-teal"><span class="kpi-label" data-i18n="statEfficiency">Collection Efficiency</span><strong class="kpi-value" id="pubStatEff">0%</strong></article>
+            <article class="kpi-card kpi-warning"><span class="kpi-label" data-i18n="kpiPending">Pending Accounts</span><strong class="kpi-value" id="pubStatPending">0</strong></article>
+            <article class="kpi-card"><span class="kpi-label" data-i18n="statUlbs">Configured ULBs</span><strong class="kpi-value" id="pubStatUlbs">0</strong></article>
+          </div>
+        </div>
+
+        <!-- Section 8: Top FAQs -->
+        <div class="card pub-section-block">
+          <div class="card-header">
+            <h3 data-i18n="faqHomeTitle">Frequently Asked Questions</h3>
+            <button type="button" class="btn-link" data-pub-nav="help" data-i18n="viewHelpGuideLink">Full Guides &amp; Helpdesk &rarr;</button>
+          </div>
+          <div class="pub-faq-list">
+            <details open><summary>Which tax assessment methodology applies to my municipality?</summary><p>Municipalities in India prescribe different methods under their State Acts: Unit Area Value (UAV), Capital Value (CV / Ready Reckoner / Circle Rate), or Annual Rental Value (ARV). Use the top header selector to view and calculate rules for any configured ULB.</p></details>
+            <details><summary>Are default rates on this website official government rates?</summary><p>Only schedules explicitly badged "Official Reference Schedule" reflect cited public statutes/portals (such as the BBMP Act, 2020 SAS UAV reference formula). Demo presets and sample state templates exist purely for demonstration and configuration.</p></details>
+            <details><summary>How can citizens register a property, file a correction, or appeal?</summary><p>Click "Citizen Login" to create an account, register properties (which undergo officer verification), view tax demands, submit correction/exemption/mutation requests or formal appeals, and download receipts.</p></details>
+            <details><summary>How do I verify an Official Payment Receipt without logging in?</summary><p>Open the Payments tab in the top navigation and enter the Receipt Number (e.g., RCPT-2026-8401) in the Public Receipt Verification tool to verify its SHA-256 verification hash.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 2: ABOUT US -->
+      <section id="pub-tab-about" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="aboutHeading">About National Municipal Property Tax Portal Prototype</h2>
+            <p data-i18n="aboutSub">Configurable India-wide e-governance platform for property assessment, demand management, verified collections, and audit transparency.</p>
+          </div>
+        </div>
+        <div class="register-grid">
+          <div class="card">
+            <h3>Architecture &amp; Pan-India Design Principles</h3>
+            <ul class="rule-list">
+              <li><strong>Multi-State &amp; Multi-ULB Isolation:</strong> Supports municipal corporations, councils, and town panchayats across India with independent wards, zones, and governing acts.</li>
+              <li><strong>Multiple Statutory Valuation Methods:</strong> Models Capital Value (CV), Unit Area Value (UAV), Annual Rental Value (ARV), and Custom municipal formulas side by side without cross-state contamination.</li>
+              <li><strong>Rule Versioning &amp; Historical Snapshots:</strong> Preserves historical assessments whenever municipal tariffs or cesses are revised.</li>
+              <li><strong>Role-Based Accountability:</strong> Separates Citizen self-service from Tax Inspector field verification, Municipal Officer approvals/notices, Cashier reconciliation, and Super Admin governance.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Important Legal &amp; Authorization Notice</h3>
+            <div class="notice-banner" style="margin-bottom: 12px;">
+              This platform is a configurable software prototype designed for municipal workflow demonstrations and foundational e-governance modeling. It is <strong>not</strong> an official government website and holds no statutory tax collection authority unless formally adopted, populated with gazetted tariffs, and deployed by an authorized Urban Local Body.
+            </div>
+            <p class="muted">No protected national emblems or unauthorized state seals are used on this portal. Cited public reference links point strictly to verifiable government portals where applicable.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 3: PROPERTY TAX RULES -->
+      <section id="pub-tab-property-tax" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubPropTaxHeading">India-Wide Property Tax Methodologies &amp; Active Jurisdiction Rules</h2>
+            <p data-i18n="pubPropTaxSub">Inspect active valuation formula, cesses, rebates, and source classification for the municipality selected above.</p>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom: 18px;">
+          <h3>Active Jurisdiction Rule Schedule</h3>
+          <div id="pubJurRuleDetails" style="margin-top: 10px;"></div>
+        </div>
+        <div class="card">
+          <h3>Supported Assessment Methodologies Across India</h3>
+          <div class="table-wrap" style="margin-top: 10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Methodology</th>
+                  <th>Core Formula Structure</th>
+                  <th>Typical Municipal Inputs</th>
+                  <th>Illustrative Reference Cities</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Unit Area Value (UAV)</strong></td>
+                  <td>Area &times; Zone/Category Unit Rate &times; Months &times; Weights &minus; Depreciation &times; Tax% + Cesses</td>
+                  <td>Built-up Sq.Ft, Parking Sq.Ft, Construction Year, Zone Tier, Occupancy</td>
+                  <td>Bengaluru (BBMP Reference), Delhi, Patna, Ahmedabad</td>
+                </tr>
+                <tr>
+                  <td><strong>Capital Value (CV)</strong></td>
+                  <td>Area &times; Guidance / Ready Reckoner Value &times; Weights &times; Tax Rate% + Cesses</td>
+                  <td>Area, Kaveri/Ready Reckoner Value (₹/sq.ft), Construction Age, Usage</td>
+                  <td>Mumbai, Pune (MMC/Maharashtra), BBMP 2024 Draft Mode</td>
+                </tr>
+                <tr>
+                  <td><strong>Annual Rental Value (ARV)</strong></td>
+                  <td>(Gross Notional Annual Rent &minus; Statutory Repair Allowance%) &times; Tax Rate% + Cesses</td>
+                  <td>Monthly Rental Value, Standard Repair Deduction %, Property Category</td>
+                  <td>Chennai, Traditional Municipal Corporations</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 4: ONLINE SERVICES -->
+      <section id="pub-tab-services" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubServicesHeading">Online Municipal Services Directory</h2>
+            <p data-i18n="pubServicesSub">Access public calculators, verification tools, and authenticated role portals.</p>
+          </div>
+        </div>
+        <div class="pub-grid-3">
+          <div class="card"><h4>Self-Service Tax Estimator</h4><p class="muted">Simulate annual demand for any configured State &amp; Municipality rule version.</p><button type="button" class="btn btn-sm btn-primary" data-pub-nav="calculator">Launch Tax Calculator</button></div>
+          <div class="card"><h4>Property &amp; Application Status</h4><p class="muted">Look up pending dues or tracking status cleanly using PID, Assessment No, or App No.</p><button type="button" class="btn btn-sm btn-primary" data-pub-nav="home" data-pub-jump="quickSearchSection">Search Status</button></div>
+          <div class="card"><h4>SHA-256 Receipt Verifier</h4><p class="muted">Validate authenticity of printed or PDF municipal payment receipts.</p><button type="button" class="btn btn-sm btn-primary" data-pub-nav="payments">Verify Receipt</button></div>
+          <div class="card"><h4>Citizen Self-Service Portal</h4><p class="muted">Register properties, download receipts, submit mutations, exemptions &amp; appeals.</p><button type="button" class="btn btn-sm btn-success" data-open-auth="citizen">Citizen Login</button></div>
+          <div class="card"><h4>Municipal Staff &amp; Officers</h4><p class="muted">Inspectors, Officers, Cashiers &amp; Admins: access approvals, reconciliation &amp; audit logs.</p><button type="button" class="btn btn-sm btn-outline" data-open-auth="officer">Officer Login</button></div>
+          <div class="card"><h4>Public Helpdesk Tickets</h4><p class="muted">Raise general inquiries and track resolution responses via ticket numbers.</p><button type="button" class="btn btn-sm btn-outline" data-pub-nav="help">Open Helpdesk</button></div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 5: PUBLIC TAX CALCULATOR -->
+      <section id="pub-tab-calculator" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubCalcHeading">Jurisdiction-Based Property Tax Calculator</h2>
+            <p data-i18n="pubCalcSub">Calculates estimated annual tax strictly from the selected State, Municipality, and active rule version.</p>
+          </div>
+        </div>
+        <div class="register-grid">
+          <form id="pubTaxCalcForm" class="card">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pubCalcJur">Municipality / Jurisdiction *</label>
+                <select id="pubCalcJur" required></select>
+              </div>
+              <div class="form-group">
+                <label>Rule Methodology &amp; Verification</label>
+                <div id="pubCalcRuleBanner" class="rule-banner">Loading...</div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pubCalcWard">Ward *</label>
+                <select id="pubCalcWard"></select>
+              </div>
+              <div class="form-group">
+                <label for="pubCalcZone">Zone Tier *</label>
+                <select id="pubCalcZone"></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pubCalcType">Property Category *</label>
+                <select id="pubCalcType">
+                  <option value="Residential">Residential</option>
+                  <option value="Commercial">Commercial</option>
+                  <option value="Mixed Use">Mixed Use</option>
+                  <option value="Industrial">Industrial</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pubCalcConst">Construction Type *</label>
+                <select id="pubCalcConst">
+                  <option value="RCC">RCC / Concrete</option>
+                  <option value="Semi-Pucca">Semi-Pucca</option>
+                  <option value="Kutcha">Kutcha</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pubCalcArea">Built-up Area (sq. ft.) *</label>
+                <input type="number" id="pubCalcArea" min="100" max="200000" value="1200" required />
+              </div>
+              <div class="form-group">
+                <label for="pubCalcParking">Parking Area (sq. ft.)</label>
+                <input type="number" id="pubCalcParking" min="0" value="0" />
+              </div>
+              <div class="form-group">
+                <label for="pubCalcFloors">Floors</label>
+                <input type="number" id="pubCalcFloors" min="1" max="25" value="1" />
+              </div>
+              <div class="form-group">
+                <label for="pubCalcYear">Construction Year</label>
+                <input type="number" id="pubCalcYear" min="1900" max="2026" placeholder="e.g., 2018" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group" id="pubCalcGvGroup">
+                <label for="pubCalcGuidanceVal">Guidance / Circle Rate (₹/sq.ft - CV Mode)</label>
+                <input type="number" id="pubCalcGuidanceVal" min="0" placeholder="Optional override" />
+              </div>
+              <div class="form-group" id="pubCalcArvGroup">
+                <label for="pubCalcRentVal">Annual Rental Value (₹/yr - ARV Mode)</label>
+                <input type="number" id="pubCalcRentVal" min="0" placeholder="Optional override" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="pubCalcExemption">Exemption Category</label>
+                <select id="pubCalcExemption">
+                  <option value="None">None</option>
+                  <option value="Senior Citizen (5%)">Senior Citizen (5%)</option>
+                  <option value="Differently Abled (10%)">Differently Abled (10%)</option>
+                  <option value="Rainwater Harvesting (5%)">Rainwater Harvesting (5%)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pubCalcDueDate">Due Date (for Penalty Simulation)</label>
+                <input type="date" id="pubCalcDueDate" value="2026-06-30" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-label"><input type="checkbox" id="pubCalcSelfOcc" checked /> <span>Self-Occupied Property</span></label>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="pubCalcSubmitBtn">Compute Official / Rule-Based Breakdown</button>
+          </form>
+
+          <aside class="card preview-card">
+            <h3 data-i18n="pubCalcResultTitle">Transparent Tax Calculation Breakdown</h3>
+            <div id="pubCalcBreakdownBox" class="preview-breakdown">
+              <p class="muted">Adjust inputs or click Compute to inspect formula output.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 6: PAYMENTS & RECEIPT VERIFIER -->
+      <section id="pub-tab-payments" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubPayHeading">Municipal Property Tax Payments &amp; Receipt Verification</h2>
+            <p data-i18n="pubPaySub">Verify stamped payment receipts publicly or sign in to pay outstanding property tax dues securely.</p>
+          </div>
+        </div>
+        <div class="register-grid">
+          <div class="card">
+            <h3>Public Receipt Authenticity Verification</h3>
+            <p class="muted">Verify any generated receipt against the database SHA-256 verification ledger (e.g., <code>RCPT-2026-8401</code>).</p>
+            <form id="pubReceiptVerifyForm" class="lookup-row" style="margin-top:10px;">
+              <input type="text" id="pubReceiptInput" placeholder="Enter Receipt No (e.g., RCPT-2026-8401)" required />
+              <button type="submit" class="btn btn-primary">Verify Receipt</button>
+            </form>
+            <div id="pubReceiptResult" class="payment-summary hidden" style="margin-top: 14px;"></div>
+          </div>
+          <div class="card">
+            <h3>Authorized Payment Channels</h3>
+            <ul class="rule-list">
+              <li><strong>Citizen Online Portal (Sandbox Gateway):</strong> UPI / Card / Net Banking verification with OTP confirmation (`1234` in demo mode).</li>
+              <li><strong>Municipal Cash Counter:</strong> Authorized Cashier &amp; Municipal Officer counter entry with daily reconciliation.</li>
+              <li><strong>Duplicate &amp; Confirmation Guard:</strong> No payment is marked successful without verified transaction confirmation.</li>
+            </ul>
+            <div class="form-actions">
+              <button type="button" class="btn btn-success" data-open-auth="citizen">Sign In as Citizen to Pay Tax</button>
+              <button type="button" class="btn btn-outline" data-open-auth="officer">Cashier / Officer Login</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 7: NOTICES & CIRCULARS -->
+      <section id="pub-tab-notices" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubNoticesHeading">Public Notices, Circulars &amp; Property Tax Notifications</h2>
+            <p data-i18n="pubNoticesSub">Official reference citations and prototype announcements fetched live from the notices register.</p>
+          </div>
+        </div>
+        <div class="card filter-bar" style="grid-template-columns: 2fr 1fr;">
+          <input type="text" id="pubNoticeSearch" placeholder="Search notice title, reference no, or authority..." />
+          <select id="pubNoticeCatFilter">
+            <option value="">All Categories</option>
+            <option value="Notification">Notification</option>
+            <option value="Assessment">Assessment</option>
+            <option value="Payment Due">Payment Due</option>
+            <option value="Rebate">Rebate</option>
+            <option value="Rule Amendment">Rule Amendment</option>
+            <option value="Announcement">Announcement</option>
+            <option value="Circular">Circular</option>
+            <option value="Maintenance">Maintenance</option>
+          </select>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ref No &amp; Dates</th>
+                  <th>Category</th>
+                  <th>Title &amp; Summary</th>
+                  <th>Issuing Authority</th>
+                  <th>Verification Status</th>
+                </tr>
+              </thead>
+              <tbody id="pubNoticesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 8: CITIZEN SERVICES DIRECTORY -->
+      <section id="pub-tab-citizen-services" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubCitizenSrvHeading">Citizen Portal Services &amp; Eligibility Guide</h2>
+            <p data-i18n="pubCitizenSrvSub">All citizen requests require authenticated portal login so only authorized owners view and modify their property records.</p>
+          </div>
+          <button type="button" class="btn btn-primary" data-open-auth="citizen">Open Citizen Portal &rarr;</button>
+        </div>
+        <div class="pub-grid-3">
+          <div class="card"><h4>Property Registration &amp; Assessment</h4><p class="muted">Submit self-assessment returns with documents; properties enter Pending Verification until inspected and approved by Municipal Officers.</p></div>
+          <div class="card"><h4>Tax Demand, Dues &amp; Receipts</h4><p class="muted">View year-wise demand, rebates, penalties, payment history, and download printable SHA-256 stamped receipts.</p></div>
+          <div class="card"><h4>Ownership Mutation Request</h4><p class="muted">Apply for property title mutation backed by sale/inheritance deed upload and arrears-clearance verification.</p></div>
+          <div class="card"><h4>Corrections &amp; Tax Exemptions</h4><p class="muted">Request built-up area/category corrections or eligible Senior Citizen / Differently Abled / RWH exemptions with proof.</p></div>
+          <div class="card"><h4>Objections, Appeals &amp; Grievances</h4><p class="muted">Submit grievances, object to revised assessment notices, file formal appeals, and track officer speaking orders.</p></div>
+          <div class="card"><h4>Notifications &amp; Documents</h4><p class="muted">Receive real-time alerts for approvals, payment confirmations, and download verified uploaded property documents.</p></div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 9: PUBLIC TRANSPARENCY REPORTS -->
+      <section id="pub-tab-reports" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubReportsHeading">Public Municipal Collection &amp; Jurisdiction Summary</h2>
+            <p data-i18n="pubReportsSub">Sanitized database aggregates across configured municipalities (zero taxpayer personal information exposed). Staff audit reports require Officer login.</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-open-auth="officer">Officer Reports &amp; Audit &rarr;</button>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>Municipality / ULB</th>
+                  <th>Properties</th>
+                  <th>Assessed Demand (INR)</th>
+                  <th>Collected (INR)</th>
+                  <th>Collection Efficiency</th>
+                </tr>
+              </thead>
+              <tbody id="pubUlbStatsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 10: HELP, GUIDES, FAQS & HELPDESK TICKETS -->
+      <section id="pub-tab-help" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubHelpHeading">Help Center, Citizen Guides &amp; Helpdesk Ticket System</h2>
+            <p data-i18n="pubHelpSub">Step-by-step municipal process guides and database-backed Helpdesk ticket submission &amp; tracking.</p>
+          </div>
+        </div>
+        <div class="pub-grid-3" style="margin-bottom: 18px;">
+          <div class="card"><h4>Registration &amp; Assessment Guide</h4><p class="muted">1. Select State &amp; Municipality. 2. Enter Built-up Area, Floors, Construction Year, Zone &amp; Ward. 3. Upload Sale Deed &amp; ID Proof for Officer verification.</p></div>
+          <div class="card"><h4>Payment &amp; Receipt Guide</h4><p class="muted">Verify total demand including rebates/cesses, pay via Online Sandbox (Demo OTP 1234) or Cash Counter, and save Receipt No for verification.</p></div>
+          <div class="card"><h4>Tracking, Correction &amp; Grievance Guide</h4><p class="muted">Use your APP-YYYY-XXXX or TKT-YYYY-XXXX tracking number in Quick Lookup or Citizen Portal to monitor Officer review &amp; remarks.</p></div>
+        </div>
+
+        <div class="register-grid">
+          <form id="pubHelpdeskForm" class="card">
+            <h3>Submit Helpdesk Support Ticket</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tktName">Your Full Name *</label>
+                <input type="text" id="tktName" required />
+              </div>
+              <div class="form-group">
+                <label for="tktEmail">Email Address *</label>
+                <input type="email" id="tktEmail" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tktPhone">Mobile Number (Optional)</label>
+                <input type="tel" id="tktPhone" pattern="[0-9]{10}" placeholder="10 digits" />
+              </div>
+              <div class="form-group">
+                <label for="tktCategory">Inquiry Category *</label>
+                <select id="tktCategory" required>
+                  <option value="Assessment Inquiry">Assessment Inquiry</option>
+                  <option value="Registration Help">Registration Help</option>
+                  <option value="Payment / Receipt Issue">Payment / Receipt Issue</option>
+                  <option value="Grievance / Appeal Support">Grievance / Appeal Support</option>
+                  <option value="Technical Support">Technical Support</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="tktSubject">Subject *</label>
+              <input type="text" id="tktSubject" required />
+            </div>
+            <div class="form-group">
+              <label for="tktDescription">Description *</label>
+              <textarea id="tktDescription" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Helpdesk Ticket</button>
+          </form>
+
+          <div class="card">
+            <h3>Track Existing Helpdesk Ticket</h3>
+            <p class="muted">Enter a ticket number (e.g., <code>TKT-2026-1001</code>) to check live status and Helpdesk response.</p>
+            <form id="pubTicketLookupForm" class="lookup-row" style="margin-top: 10px;">
+              <input type="text" id="pubTicketLookupInput" placeholder="e.g., TKT-2026-1001" required />
+              <button type="submit" class="btn btn-outline">Check Ticket</button>
+            </form>
+            <div id="pubTicketLookupResult" class="payment-summary hidden" style="margin-top: 14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLIC TAB 11: CONTACT US -->
+      <section id="pub-tab-contact" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="pubContactHeading">Contact Us &amp; Configured Municipal Directory</h2>
+            <p data-i18n="pubContactSub">Central prototype helpdesk support details and configured ULB directory.</p>
+          </div>
+        </div>
+        <div class="register-grid" style="margin-bottom: 18px;">
+          <div class="card">
+            <h3>National Portal Helpdesk (Prototype Contact)</h3>
+            <p class="muted">Use the online Helpdesk Ticket System for technical or demo workflow questions.</p>
+            <ul class="rule-list">
+              <li><strong>Support Hours:</strong> Monday to Saturday, 09:30 AM &ndash; 05:30 PM IST</li>
+              <li><strong>Helpdesk Email (Demo Placeholder):</strong> helpdesk-demo@digitalhousetax.example.in</li>
+              <li><strong>Toll-Free Desk (Placeholder):</strong> 1800-000-0000 (Prototype Info Only)</li>
+              <li><strong>Verified Bengaluru Reference Portal:</strong> <a href="https://bbmptax.karnataka.gov.in" target="_blank" rel="noopener">bbmptax.karnataka.gov.in</a></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Configured Indian Municipalities Directory</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Code</th><th>State</th><th>ULB / Corporation</th><th>Act Reference</th></tr></thead>
+                <tbody id="pubContactUlbBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Section 9: Official Government Footer -->
+    <footer class="footer pub-footer">
+      <div class="container">
+        <div class="pub-footer-links">
+          <button type="button" class="btn-link footer-link" data-pub-nav="about" data-i18n="footerAbout">About Portal</button>
+          <button type="button" class="btn-link footer-link" data-policy="privacy" data-i18n="footerPrivacy">Privacy Policy</button>
+          <button type="button" class="btn-link footer-link" data-policy="terms" data-i18n="footerTerms">Terms &amp; Conditions</button>
+          <button type="button" class="btn-link footer-link" data-policy="disclaimer" data-i18n="footerDisclaimer">Disclaimer</button>
+          <button type="button" class="btn-link footer-link" data-policy="accessibility" data-i18n="footerA11y">Accessibility Statement</button>
+          <button type="button" class="btn-link footer-link" data-pub-nav="help" data-i18n="footerHelpdesk">Helpdesk</button>
+          <button type="button" class="btn-link footer-link" data-pub-nav="contact" data-i18n="footerContact">Contact Information</button>
+          <a class="footer-link" href="https://bbmptax.karnataka.gov.in" target="_blank" rel="noopener" data-i18n="footerOfficialRef">BBMP Official Reference</a>
+        </div>
+        <div class="footer-inner" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.14);">
+          <p><strong>Digital House Tax System</strong> &bull; National Municipal Property Tax Management Portal (Configurable Prototype)</p>
+          <p>&copy; 2026 Prototype Software Architecture &bull; Available in English, ಕನ್ನಡ &amp; हिन्दी</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       SCREEN 1: PASSWORD-FIRST OFFICIAL AUTHENTICATION GATE
+       ===================================================================== -->
+  <section id="authScreen" class="auth-screen hidden no-print">
+    <div class="auth-container">
+      <!-- Left Municipal Info Column -->
+      <div class="auth-hero">
+        <div class="hero-emblem-row">
+          <div class="municipal-crest" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="44" height="44">
+              <circle cx="32" cy="32" r="30" fill="#0f294a" stroke="#d97706" stroke-width="3"/>
+              <path d="M16 46h32v4H16zm4-20h4v18h-4zm10 0h4v18h-4zm10 0h4v18h-4zM14 24l18-10 18 10v3H14z" fill="#f8fafc"/>
+            </svg>
+          </div>
+          <div>
+            <span class="dept-kicker" data-i18n="deptKicker">Department of Revenue &amp; Property Tax</span>
+            <h1 data-i18n="appTitle">Digital House Tax System</h1>
+            <p data-i18n="appSubtitle">Municipal Corporation — Department of Revenue &amp; Property Tax</p>
+          </div>
+        </div>
+
+        <div class="hero-card-list">
+          <div class="hero-info-box">
+            <strong>Role-Based Municipal Portal (5 Roles)</strong>
+            <span>Super Administrator, Municipal Officer, Tax Inspector, Cashier &amp; Citizen / Property Owner.</span>
+          </div>
+          <div class="hero-info-box">
+            <strong>Password-First Security &amp; Audit Trail</strong>
+            <span>All accounts require password setup before access. All assessments, payments, and modifications are logged.</span>
+          </div>
+          <div class="hero-info-box">
+            <strong>Citizen Services &amp; Multilingual Support</strong>
+            <span>Available in English, ಕನ್ನಡ (Kannada), and हिन्दी (Hindi) with grievances, appeals, and verified receipts.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Card -->
+      <div class="auth-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="backToPublicBtn" class="btn btn-outline btn-sm" data-i18n="backToPublicBtn">&larr; Back to Public Portal</button>
+          <span id="authPortalContextBadge" class="badge">Citizen / Staff Sign In</span>
+        </div>
+        <div class="auth-mode-tabs">
+          <button type="button" class="auth-tab active" id="showLoginTab" data-i18n="signInBtn">Sign In</button>
+          <button type="button" class="auth-tab" id="showRegisterTab" data-i18n="createAccountBtn">Create Account &amp; Set Password</button>
+        </div>
+
+        <h2 id="authHeading" data-i18n="loginTitle">Official Portal Sign In</h2>
+        <p class="auth-sub" data-i18n="loginSubtitle">Access municipal property assessment, online payments, grievances, and verified receipts.</p>
+
+        <div id="authAlert" class="auth-alert hidden" role="alert"></div>
+        <div id="authSuccess" class="auth-success hidden" role="status"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginUsername" data-i18n="usernameLabel">Username or Email</label>
+            <input type="text" id="loginUsername" placeholder="Enter your registered username or email" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword" data-i18n="passwordLabel">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" minlength="6" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="signInBtn">Sign In</button>
+        </form>
+
+        <!-- Register / Set Password Form -->
+        <form id="registerForm" class="hidden">
+          <div class="form-group">
+            <label for="regFullName" data-i18n="fullNameLabel">Full Name</label>
+            <input type="text" id="regFullName" placeholder="e.g., Priya Nair" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regUsername" data-i18n="usernameOnlyLabel">Username *</label>
+              <input type="text" id="regUsername" placeholder="Choose username" required />
+            </div>
+            <div class="form-group">
+              <label for="regPhone" data-i18n="phoneOptionalLabel">Mobile Number</label>
+              <input type="tel" id="regPhone" placeholder="10-digit mobile" pattern="[0-9]{10}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regEmail" data-i18n="emailLabel">Email Address</label>
+            <input type="email" id="regEmail" placeholder="you@gmail.com" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regPassword" data-i18n="passwordLabel">Password</label>
+              <input type="password" id="regPassword" placeholder="Min 6 characters" minlength="6" required />
+            </div>
+            <div class="form-group">
+              <label for="regConfirmPassword" data-i18n="confirmPasswordLabel">Confirm Password *</label>
+              <input type="password" id="regConfirmPassword" placeholder="Re-enter password" minlength="6" required />
+            </div>
+          </div>
+          <div class="form-group hidden" id="regRoleGroup">
+            <label for="regRole">Portal Role (Assigned by Super Administrator)</label>
+            <select id="regRole">
+              <option value="citizen">Citizen / Property Owner</option>
+              <option value="cashier">Cashier</option>
+              <option value="tax_inspector">Tax Inspector</option>
+              <option value="municipal_officer">Municipal Officer</option>
+              <option value="super_admin">Super Administrator</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="createAccountBtn">Create Account &amp; Set Password</button>
+        </form>
+
+        <!-- Mandatory Set-Password Step for Google Users -->
+        <form id="setPasswordForm" class="hidden">
+          <p class="auth-sub" id="setPasswordNotice">
+            Please set a password for your account before accessing the portal.
+          </p>
+          <div class="form-group">
+            <label for="newAccountPassword">Set Password *</label>
+            <input type="password" id="newAccountPassword" placeholder="Minimum 6 characters" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label for="confirmAccountPassword">Confirm Password *</label>
+            <input type="password" id="confirmAccountPassword" placeholder="Re-enter password" minlength="6" required />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-full">Save Password &amp; Continue</button>
+            <button type="button" id="cancelSetPasswordBtn" class="btn btn-outline btn-full">Back to Sign In</button>
+          </div>
+        </form>
+
+        <div class="divider"><span>OR</span></div>
+
+        <div id="googleBtnContainer" class="google-gsi-slot"></div>
+        <button type="button" id="googleSignInBtn" class="btn btn-google btn-full">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.6 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/>
+            <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+            <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/>
+          </svg>
+          <span data-i18n="googleBtn">Continue with Google</span>
+        </button>
+
+        <div class="auth-footnote" data-i18n="securityPolicyNote">
+          <strong>Security Policy:</strong> Every user must create an account and set a password before accessing portal data.
+        </div>
+        <div id="dbStatusAuth" class="db-pill">Checking backend...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SCREEN 2: MUNICIPAL CORPORATION PORTAL
+       ===================================================================== -->
+  <div id="appScreen" class="app-screen hidden">
+    <!-- Official Municipal Header -->
+    <header class="topbar no-print">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="municipal-crest" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="38" height="38">
+              <circle cx="32" cy="32" r="30" fill="#0f294a" stroke="#f59e0b" stroke-width="3"/>
+              <path d="M16 46h32v4H16zm4-20h4v18h-4zm10 0h4v18h-4zm10 0h4v18h-4zM14 24l18-10 18 10v3H14z" fill="#f8fafc"/>
+            </svg>
+          </div>
+          <div>
+            <h1 id="headerMunicipalityTitle" data-i18n="appTitle">Digital House Tax System</h1>
+            <p class="subtitle" data-i18n="appSubtitle">Municipal Corporation — Department of Revenue &amp; Property Tax</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="notif-wrap">
+            <button type="button" id="notifBellBtn" class="btn btn-outline btn-sm" aria-label="Tax Notifications">
+              <span data-i18n="alertsBtn">🔔 Alerts</span> <span id="notifCountBadge" class="notif-badge">0</span>
+            </button>
+            <div id="notifDropdown" class="notif-dropdown hidden"></div>
+          </div>
+
+          <div class="user-chip">
+            <span class="user-avatar" id="userAvatar">U</span>
+            <div class="user-meta">
+              <strong id="userDisplayName">User</strong>
+              <span id="userRoleBadge" class="role-subtext">Citizen</span>
+            </div>
+          </div>
+
+          <button id="linkGoogleBtn" class="btn btn-outline btn-sm" type="button">Link Google</button>
+          <button id="logoutBtn" class="btn btn-outline-danger btn-sm" type="button" data-i18n="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Portal Navigation -->
+    <nav class="navbar no-print" aria-label="Main navigation">
+      <div class="container nav-inner">
+        <div class="nav-tabs">
+          <button class="nav-tab active" data-tab="dashboard" type="button" data-i18n="tabDashboard">Dashboard</button>
+          <button class="nav-tab" data-tab="properties" type="button" data-i18n="tabProperties">Properties</button>
+          <button class="nav-tab" data-tab="payments" type="button" data-i18n="tabPayments">Pay Tax</button>
+          <button class="nav-tab" data-tab="tax-engine" type="button" data-i18n="tabTaxEngine">Tax Engine</button>
+          <button class="nav-tab" data-tab="grievances" type="button" data-i18n="tabGrievances">Grievances &amp; Appeals</button>
+          <button class="nav-tab staff-only" data-tab="reports" type="button" data-i18n="tabReports">Reports &amp; Audit</button>
+          <button class="nav-tab admin-only" data-tab="admin" type="button" data-i18n="tabAdmin">Admin &amp; Backup</button>
+        </div>
+        <div id="dbStatusApp" class="db-pill">Local Demo Mode</div>
+      </div>
+    </nav>
+
+    <main class="container main-content no-print">
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- ===============================================================
+           TAB 1: DASHBOARD
+           =============================================================== -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="dashboardHeading">Municipal Revenue Dashboard</h2>
+            <p data-i18n="dashboardSub">Real-time overview of property registrations, annual demand, collections, and overdue accounts.</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-outline" id="dashExportCsvBtn" type="button" data-i18n="exportCsvBtn">Export CSV</button>
+            <button class="btn btn-primary" id="quickAddBtn" type="button" data-i18n="quickAddBtn">+ Register Property</button>
+          </div>
+        </div>
+
+        <!-- 6 KPI Cards -->
+        <div class="kpi-grid-6">
+          <article class="kpi-card">
+            <span class="kpi-label" data-i18n="kpiTotalProperties">Total Properties</span>
+            <strong class="kpi-value" id="kpiTotalProperties">0</strong>
+            <span class="kpi-note" id="kpiActiveNote">0 active</span>
+          </article>
+          <article class="kpi-card kpi-indigo">
+            <span class="kpi-label" data-i18n="kpiTotalAssessed">Total Annual Tax Assessed</span>
+            <strong class="kpi-value" id="kpiTotalAssessed">₹0</strong>
+            <span class="kpi-note">Annual municipal demand</span>
+          </article>
+          <article class="kpi-card kpi-success">
+            <span class="kpi-label" data-i18n="kpiCollected">Total Tax Collected</span>
+            <strong class="kpi-value" id="kpiCollected">₹0</strong>
+            <span class="kpi-note" id="kpiPaidCount">0 properties paid</span>
+          </article>
+          <article class="kpi-card kpi-warning">
+            <span class="kpi-label" data-i18n="kpiPending">Pending Tax Dues</span>
+            <strong class="kpi-value" id="kpiPending">₹0</strong>
+            <span class="kpi-note" id="kpiPendingCount">0 pending</span>
+          </article>
+          <article class="kpi-card kpi-danger">
+            <span class="kpi-label" data-i18n="kpiOverdue">Overdue Properties</span>
+            <strong class="kpi-value" id="kpiOverdue">0</strong>
+            <span class="kpi-note" id="kpiOverdueAmount">₹0 overdue dues</span>
+          </article>
+          <article class="kpi-card kpi-teal">
+            <span class="kpi-label" data-i18n="kpiToday">Today's Collections</span>
+            <strong class="kpi-value" id="kpiTodayCollected">₹0</strong>
+            <span class="kpi-note" id="kpiTodayCount">0 payments today</span>
+          </article>
+        </div>
+
+        <!-- Citizen & User Profile Card -->
+        <div class="card" id="citizenProfileCard" style="margin-bottom: 18px;">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h3 data-i18n="profileCardTitle">Taxpayer / Account Profile</h3>
+              <p class="muted" id="profileSummaryLine" style="margin:2px 0 0;">Verify your registered contact details for property matching, receipts, and notifications.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="toggleProfileEditBtn" data-i18n="editProfileBtn">Edit Profile</button>
+          </div>
+          <form id="profileForm" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profFullName" data-i18n="fullNameLabel">Full Name</label>
+                <input type="text" id="profFullName" required />
+              </div>
+              <div class="form-group">
+                <label for="profPhone" data-i18n="phone">Mobile Number *</label>
+                <input type="tel" id="profPhone" pattern="[0-9]{10}" placeholder="10 digits" />
+              </div>
+              <div class="form-group">
+                <label for="profEmail" data-i18n="emailLabel">Email Address</label>
+                <input type="email" id="profEmail" />
+              </div>
+              <div class="form-group">
+                <label for="profLang" data-i18n="languageLabel">Language</label>
+                <select id="profLang">
+                  <option value="en">English</option>
+                  <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                  <option value="hi">हिन्दी (Hindi)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveProfileBtn">Save Profile</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelProfileBtn" data-i18n="cancelBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Charts Row: Monthly Collections + Ward-wise + Res vs Com -->
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="chartMonthlyTitle">Monthly Collection Statistics</h3>
+              <span class="muted-tag">FY 2026-27</span>
+            </div>
+            <div id="monthlyChart" class="bar-chart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="chartWardTitle">Ward-wise Tax Collection</h3>
+            </div>
+            <div id="wardChart" class="breakdown-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="chartCategoryTitle">Residential vs Commercial &amp; Other</h3>
+            </div>
+            <div id="typeBreakdown" class="breakdown-list"></div>
+          </div>
+        </div>
+
+        <!-- Recent Transactions & Recent Registrations -->
+        <div class="dashboard-split">
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="recentTxnTitle">Recent Transactions</h3>
+              <button class="btn-link" id="goPaymentsBtn" type="button" data-i18n="paymentHistoryLink">Payment History &rarr;</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thTxnId">Receipt / Txn ID</th>
+                    <th data-i18n="thPropertyId">Property ID</th>
+                    <th data-i18n="thAmount">Amount</th>
+                    <th data-i18n="thMethodMode">Mode</th>
+                    <th data-i18n="thDate">Date</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTransactionsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="recentRegTitle">Recent Property Registrations</h3>
+              <button class="btn-link" id="viewAllRecordsBtn" type="button" data-i18n="viewAllLink">View all &rarr;</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thPropertyId">Property ID</th>
+                    <th data-i18n="ownerName">Owner</th>
+                    <th data-i18n="ward">Ward</th>
+                    <th data-i18n="thAssessment">Tax</th>
+                    <th data-i18n="thStatus">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 2: PROPERTY MANAGEMENT (Register, Edit, Search, Details)
+           =============================================================== -->
+      <section id="tab-properties" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 id="formHeading" data-i18n="registerHeading">Property Registration &amp; Assessment</h2>
+            <p data-i18n="propertiesSub">Register houses, track ownership history, upload property documents, and manage status.</p>
+          </div>
+          <button type="button" class="btn btn-outline" id="togglePropertyFormBtn" data-i18n="toggleFormBtn">+ New / Edit Property Form</button>
+        </div>
+
+        <!-- Collapsible Registration / Edit Form -->
+        <div id="propertyFormDrawer" class="register-grid hidden" style="margin-bottom: 22px;">
+          <form id="propertyForm" class="card form-card">
+            <input type="hidden" id="editingId" value="" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="jurisdictionId" data-i18n="jurisdictionLabel">Municipality / Jurisdiction *</label>
+                <select id="jurisdictionId" required></select>
+              </div>
+              <div class="form-group">
+                <label data-i18n="activeRuleLabel">Applicable Rule &amp; Method</label>
+                <div id="propRuleBanner" class="rule-banner">UAV &bull; Demo Preset</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ownerName" data-i18n="ownerName">Owner Full Name *</label>
+                <input type="text" id="ownerName" placeholder="e.g., Rajesh Kumar" required />
+              </div>
+              <div class="form-group">
+                <label for="phone" data-i18n="phone">Mobile Number *</label>
+                <input type="tel" id="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ownerEmail" data-i18n="ownerEmailLabel">Owner Email</label>
+                <input type="email" id="ownerEmail" placeholder="owner@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="assessmentYear" data-i18n="assessmentYearLabel">Assessment Year *</label>
+                <select id="assessmentYear" required>
+                  <option value="2026-27">2026-27</option>
+                  <option value="2025-26">2025-26</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ward" data-i18n="ward">Municipal Ward *</label>
+                <select id="ward" required>
+                  <option value="Ward 1 - Central">Ward 1 - Central</option>
+                  <option value="Ward 2 - North">Ward 2 - North</option>
+                  <option value="Ward 3 - South">Ward 3 - South</option>
+                  <option value="Ward 4 - East">Ward 4 - East</option>
+                  <option value="Ward 5 - West">Ward 5 - West</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="zone" data-i18n="zoneLabel">Municipal Zone *</label>
+                <select id="zone" required>
+                  <option value="Central Zone">Central Zone</option>
+                  <option value="North Zone">North Zone</option>
+                  <option value="South Zone">South Zone</option>
+                  <option value="East Zone">East Zone</option>
+                  <option value="West Zone">West Zone</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="assessmentNumber" data-i18n="assessmentNumberLabel">Assessment Number (Optional / Auto)</label>
+                <input type="text" id="assessmentNumber" placeholder="Auto-generated if blank" />
+              </div>
+              <div class="form-group">
+                <label for="district" data-i18n="districtLabel">District</label>
+                <input type="text" id="district" placeholder="e.g., Bengaluru Urban / Mumbai" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="address" data-i18n="address">Property Street Address *</label>
+              <input type="text" id="address" placeholder="House No., Street, Locality" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="propertyType" data-i18n="propertyType">Property Category *</label>
+                <select id="propertyType" required>
+                  <option value="Residential">Residential</option>
+                  <option value="Commercial">Commercial</option>
+                  <option value="Mixed Use">Mixed Use</option>
+                  <option value="Industrial">Industrial</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="propertyUsage" data-i18n="propertyUsageLabel">Property Usage *</label>
+                <select id="propertyUsage" required>
+                  <option value="Self-Occupied">Self-Occupied</option>
+                  <option value="Rented / Tenanted">Rented / Tenanted</option>
+                  <option value="Commercial Retail">Commercial Retail</option>
+                  <option value="Warehouse / Factory">Warehouse / Factory</option>
+                  <option value="Institutional">Institutional</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="constructionType" data-i18n="constructionType">Construction Type *</label>
+                <select id="constructionType" required>
+                  <option value="RCC">RCC / Concrete</option>
+                  <option value="Semi-Pucca">Semi-Pucca</option>
+                  <option value="Kutcha">Kutcha</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="exemptionCategory" data-i18n="exemptionLabel">Exemption / Rebate Category</label>
+                <select id="exemptionCategory">
+                  <option value="None">None</option>
+                  <option value="Senior Citizen (5%)">Senior Citizen (5%)</option>
+                  <option value="Differently Abled (10%)">Differently Abled (10%)</option>
+                  <option value="Rainwater Harvesting (5%)">Rainwater Harvesting (5%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="areaSqFt" data-i18n="areaSqFt">Built-up Area (sq. ft.) *</label>
+                <input type="number" id="areaSqFt" min="100" max="200000" value="1000" required />
+              </div>
+              <div class="form-group">
+                <label for="landAreaSqFt" data-i18n="landAreaLabel">Land / Plot Area (sq. ft.)</label>
+                <input type="number" id="landAreaSqFt" min="0" max="500000" placeholder="Optional" />
+              </div>
+              <div class="form-group">
+                <label for="floors" data-i18n="floors">Number of Floors *</label>
+                <input type="number" id="floors" min="1" max="25" value="1" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="constructionYear" data-i18n="constructionYearLabel">Construction Year (For Age Depreciation)</label>
+                <input type="number" id="constructionYear" min="1900" max="2026" placeholder="e.g., 2016" />
+              </div>
+              <div class="form-group">
+                <label for="parkingSqFt" data-i18n="parkingSqFtLabel">Parking / Covered Ancillary Area (sq. ft.)</label>
+                <input type="number" id="parkingSqFt" min="0" max="50000" value="0" />
+              </div>
+            </div>
+
+            <div class="form-row" id="methodSpecificRow">
+              <div class="form-group" id="guidanceValueGroup">
+                <label for="guidanceValueSqFt" data-i18n="guidanceValueLabel">Guidance / Ready Reckoner Value (₹/sq.ft - CV Mode)</label>
+                <input type="number" id="guidanceValueSqFt" min="0" step="1" placeholder="Optional override or zone default" />
+              </div>
+              <div class="form-group" id="annualRentGroup">
+                <label for="annualRentValue" data-i18n="annualRentLabel">Expected Annual Rental Value (₹/yr - ARV Mode)</label>
+                <input type="number" id="annualRentValue" min="0" step="1" placeholder="Optional override or zone rate × 12" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dueDate" data-i18n="dueDateLabel">Tax Due Date</label>
+                <input type="date" id="dueDate" value="2026-12-31" />
+              </div>
+              <div class="form-group">
+                <label for="propertyStatus" data-i18n="propertyStatusLabel">Property Record Status</label>
+                <select id="propertyStatus">
+                  <option value="Active">Active</option>
+                  <option value="Pending Verification">Pending Verification</option>
+                  <option value="Under Appeal">Under Appeal</option>
+                  <option value="Rejected">Rejected</option>
+                  <option value="Archived">Archived</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" id="transferReasonGroup">
+              <label for="transferReason" data-i18n="transferReasonLabel">Ownership Change / Assessment Update Reason (If editing)</label>
+              <input type="text" id="transferReason" placeholder="e.g., Sale deed transfer or area re-measurement" />
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="selfOccupied" checked />
+                <span data-i18n="selfOccupiedNote">Self-Occupied Property (Applies configurable municipal self-occupied rebate)</span>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitPropertyBtn" data-i18n="saveTaxBtn">Save Property &amp; Assess Tax</button>
+              <button type="button" class="btn btn-outline" id="cancelEditBtn" data-i18n="cancelClearBtn">Cancel / Clear</button>
+            </div>
+          </form>
+
+          <aside class="card preview-card">
+            <h3 data-i18n="livePreviewTitle">Live Tax Assessment Preview</h3>
+            <p class="muted" data-i18n="livePreviewSub">Calculated dynamically from configured municipal rules:</p>
+            <div class="preview-breakdown" id="liveTaxPreview"></div>
+          </aside>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="card filter-bar">
+          <input type="search" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="Search by Property ID, Owner Name, Phone, or Address..." aria-label="Search properties" />
+          <select id="filterWard" aria-label="Filter by ward">
+            <option value="ALL" data-i18n="allWardsOpt">All Wards</option>
+            <option value="Ward 1 - Central">Ward 1 - Central</option>
+            <option value="Ward 2 - North">Ward 2 - North</option>
+            <option value="Ward 3 - South">Ward 3 - South</option>
+            <option value="Ward 4 - East">Ward 4 - East</option>
+            <option value="Ward 5 - West">Ward 5 - West</option>
+          </select>
+          <select id="filterType" aria-label="Filter by category">
+            <option value="ALL" data-i18n="allCategoriesOpt">All Categories</option>
+            <option value="Residential">Residential</option>
+            <option value="Commercial">Commercial</option>
+            <option value="Mixed Use">Mixed Use</option>
+            <option value="Industrial">Industrial</option>
+          </select>
+          <select id="filterStatus" aria-label="Filter by payment status">
+            <option value="ALL" data-i18n="allStatusesOpt">All Payment Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Overdue">Overdue</option>
+            <option value="Paid">Paid</option>
+          </select>
+        </div>
+
+        <!-- Property Table -->
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable-th" data-sort-table="properties" data-sort-key="id"><span data-i18n="thPropertyId">Property ID</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="properties" data-sort-key="ownerName"><span data-i18n="thOwnerContact">Owner &amp; Contact</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="properties" data-sort-key="ward"><span data-i18n="thWardAddress">Ward / Zone &amp; Address</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="properties" data-sort-key="areaSqFt"><span data-i18n="thCategoryArea">Category &amp; Area</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="properties" data-sort-key="totalTax"><span data-i18n="thAssessment">Assessment</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="properties" data-sort-key="status"><span data-i18n="thStatus">Status</span> <span class="sort-ind"></span></th>
+                  <th data-i18n="thActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recordsTableBody"></tbody>
+            </table>
+          </div>
+          <p id="emptyRecordsMsg" class="empty-state hidden">No property records match your search criteria.</p>
+          <div id="propertiesPaginationBar" class="pagination-bar"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 3: ONLINE TAX PAYMENT & PAYMENT HISTORY
+           =============================================================== -->
+      <section id="tab-payments" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="paymentsHeading">Online Property Tax Payment Portal</h2>
+            <p data-i18n="paymentsSub">Look up a property by ID, review tax &amp; penalty breakdown, complete verified sandbox payment, and download official receipts.</p>
+          </div>
+        </div>
+
+        <div class="register-grid" style="margin-bottom: 20px;">
+          <div class="card">
+            <h3 data-i18n="lookupTitle">Property ID Tax Lookup</h3>
+            <p class="muted" data-i18n="lookupSub">Enter a Property ID (e.g., HTX-2026-102) or pick from pending properties below.</p>
+            <form id="lookupPayForm" class="lookup-row">
+              <input type="text" id="lookupPropertyCode" placeholder="Enter Property ID (e.g., HTX-2026-102)" required />
+              <button type="submit" class="btn btn-primary" data-i18n="lookupBtn">Lookup Tax Dues</button>
+            </form>
+            <div id="lookupResultBox" class="lookup-result hidden"></div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="sandboxNoticeTitle">Sandbox Payment Gateway Notice</h3>
+            <p class="muted">
+              This portal uses a <strong>Payment Gateway Sandbox</strong> for academic demonstration.
+              Payments require explicit 2-step sandbox OTP verification (<code>1234</code>) and are never marked Paid without verified confirmation.
+            </p>
+            <div class="quick-dues-list" id="quickPendingList"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;" id="taxDemandsCard">
+          <div class="card-header">
+            <h3 data-i18n="taxDemandsTitle">Annual Tax Demands &amp; Arrears Ledger</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thDemandNo">Demand No &amp; Year</th>
+                  <th data-i18n="thPropertyId">Property ID &amp; ULB</th>
+                  <th data-i18n="thPrincipalRebate">Principal / Rebate</th>
+                  <th data-i18n="thPenalty">Penalty / Interest</th>
+                  <th data-i18n="thBalanceDue">Net Demand / Paid</th>
+                  <th data-i18n="thStatus">Status</th>
+                </tr>
+              </thead>
+              <tbody id="taxDemandsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <h3 data-i18n="paymentHistoryTitle">Verified Payment Transaction History</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable-th" data-sort-table="payments" data-sort-key="receiptNo"><span data-i18n="thReceiptNo">Receipt No</span> <span class="sort-ind"></span></th>
+                  <th data-i18n="thTxnId">Transaction ID</th>
+                  <th class="sortable-th" data-sort-table="payments" data-sort-key="id"><span data-i18n="thPropOwner">Property ID &amp; Owner</span> <span class="sort-ind"></span></th>
+                  <th data-i18n="thMethodMode">Method &amp; Mode</th>
+                  <th class="sortable-th" data-sort-table="payments" data-sort-key="amount"><span data-i18n="thAmountPaid">Amount Paid</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="payments" data-sort-key="paymentDateIso"><span data-i18n="thDate">Date</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="payments" data-sort-key="reconciliationStatus"><span data-i18n="thRecon">Reconciliation</span> <span class="sort-ind"></span></th>
+                  <th data-i18n="thActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="paymentHistoryBody"></tbody>
+            </table>
+          </div>
+          <div id="paymentsPaginationBar" class="pagination-bar"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="refundsTitle">Refund Requests &amp; Status Tracking</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thRefundNo">Refund No</th>
+                  <th data-i18n="thReceiptProp">Receipt &amp; Property</th>
+                  <th data-i18n="thAmount">Amount</th>
+                  <th data-i18n="thReasonRemarks">Reason &amp; Remarks</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="refundsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card hidden" id="cashierSummaryCard" style="margin-top: 20px;">
+          <div class="card-header">
+            <h3 data-i18n="cashierSummaryTitle">Cashier Daily Collection &amp; Attempt Audit</h3>
+            <span class="badge badge-info" id="cashierTodayTotalBadge">Today: ₹0 (0 txns)</span>
+          </div>
+          <div class="grid-3" style="margin-bottom: 14px;" id="cashierSummaryMetrics"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thPropertyId">Property ID</th>
+                  <th data-i18n="thMethodMode">Channel &amp; Method</th>
+                  <th data-i18n="thAmount">Amount</th>
+                  <th data-i18n="thStatus">Attempt Status</th>
+                  <th data-i18n="thReasonRemarks">Audit Note / Reason</th>
+                  <th data-i18n="thDate">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="paymentAttemptsBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card hidden" id="defaultersCard" style="margin-top: 20px;">
+          <div class="card-header">
+            <h3 data-i18n="defaultersTitle">Defaulters &amp; Overdue Dues Watchlist</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thPropOwner">Property &amp; Owner</th>
+                  <th data-i18n="thWardZone">Ward &amp; ULB</th>
+                  <th data-i18n="thTotalTax">Total Dues</th>
+                  <th data-i18n="thDueOverdue">Due Date &amp; Aging</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="defaultersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 4: CONFIGURABLE TAX CALCULATION ENGINE
+           =============================================================== -->
+      <section id="tab-tax-engine" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="taxEngineHeading">Configurable Municipal Tax Assessment Engine</h2>
+            <p data-i18n="taxEngineSub">Authorized Super Administrators and Municipal Officers can configure rates, factors, rebates, and late penalties.</p>
+          </div>
+        </div>
+
+        <div class="notice-banner" style="margin-bottom: 18px;" data-i18n="taxDisclaimer">
+          Disclaimer: Only rules explicitly marked "Official Reference Schedule" reflect cited public statutes/portals. Demo &amp; sample state templates exist for configuration testing and must never be treated as approved statutory rates without municipal notification.
+        </div>
+
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div>
+              <h3 data-i18n="jurisdictionManagerTitle">Multi-Municipality Jurisdiction &amp; Methodology Selection</h3>
+              <p class="muted" style="margin:2px 0 0;" data-i18n="jurisdictionManagerSub">Configure independent Indian ULBs (UAV, Capital Value, Annual Rental Value) and keep versioned rule snapshots.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="addJurisdictionToggleBtn" data-i18n="addJurisdictionBtn">+ Onboard New Municipality / ULB</button>
+          </div>
+          <div class="form-row" style="margin-top: 12px; align-items: end;">
+            <div class="form-group">
+              <label for="engineJurisdictionSelect" data-i18n="selectJurisdictionLabel">Active Jurisdiction to Configure</label>
+              <select id="engineJurisdictionSelect"></select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="ruleVerificationLabel">Rule Source &amp; Statutory Status</label>
+              <div id="engineRuleSummary" class="rule-banner">Loading...</div>
+            </div>
+          </div>
+
+          <form id="newJurisdictionForm" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);">
+            <h4 style="margin-bottom: 10px;" data-i18n="newJurisdictionTitle">Register New Indian Municipality / ULB</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="newJurCode">Jurisdiction Code *</label>
+                <input type="text" id="newJurCode" placeholder="e.g., KA-MYS-MCC or GJ-AMD-AMC" required />
+              </div>
+              <div class="form-group">
+                <label for="newJurState">State / UT *</label>
+                <input type="text" id="newJurState" placeholder="e.g., Karnataka / Gujarat" required />
+              </div>
+              <div class="form-group">
+                <label for="newJurCity">City *</label>
+                <input type="text" id="newJurCity" placeholder="e.g., Mysuru" required />
+              </div>
+              <div class="form-group">
+                <label for="newJurType">ULB Type *</label>
+                <select id="newJurType">
+                  <option value="Municipal Corporation">Municipal Corporation</option>
+                  <option value="City Corporation">City Corporation</option>
+                  <option value="Municipal Council">Municipal Council</option>
+                  <option value="Town Panchayat">Town Panchayat</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="newJurName">Municipality / Corporation Full Name *</label>
+                <input type="text" id="newJurName" placeholder="e.g., Mysuru City Corporation" required />
+              </div>
+              <div class="form-group">
+                <label for="newJurAct">Governing Act / Framework *</label>
+                <input type="text" id="newJurAct" placeholder="e.g., Karnataka Municipal Corporations Act, 1976" required />
+              </div>
+              <div class="form-group">
+                <label for="newJurMethod">Default Assessment Method *</label>
+                <select id="newJurMethod">
+                  <option value="UAV">Unit Area Value (UAV)</option>
+                  <option value="CV">Capital Value (CV / Guidance Value)</option>
+                  <option value="ARV">Annual Rental Value (ARV)</option>
+                  <option value="CUSTOM">Custom Statutory Formula</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="newJurZone">Initial Zone Name *</label>
+                <input type="text" id="newJurZone" value="Central Zone" required />
+              </div>
+              <div class="form-group">
+                <label for="newJurWard">Initial Ward Name *</label>
+                <input type="text" id="newJurWard" placeholder="e.g., Ward 1 - Core Heritage" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="saveJurisdictionBtn">Save New Municipality</button>
+              <button type="button" class="btn btn-outline btn-sm" id="cancelNewJurBtn" data-i18n="cancelBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <form id="taxRulesForm" class="card">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ruleMunicipalityName" data-i18n="ruleMunicipalityLabel">Municipal Corporation / Department Name</label>
+              <input type="text" id="ruleMunicipalityName" required />
+            </div>
+            <div class="form-group">
+              <label for="ruleAssessmentMethod" data-i18n="ruleMethodLabel">Assessment Methodology *</label>
+              <select id="ruleAssessmentMethod" required>
+                <option value="UAV">Unit Area Value (UAV)</option>
+                <option value="CV">Capital Value (CV / Ready Reckoner / Guidance Value)</option>
+                <option value="ARV">Annual Rental Value (ARV)</option>
+                <option value="CUSTOM">Custom Municipal Formula</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ruleVersionCode" data-i18n="ruleVersionCodeLabel">Rule Version Code *</label>
+              <input type="text" id="ruleVersionCode" placeholder="e.g., BBMP-UAV-2026-v2" required />
+            </div>
+            <div class="form-group">
+              <label for="ruleAssessmentYear" data-i18n="assessmentYearLabel">Assessment Year *</label>
+              <input type="text" id="ruleAssessmentYear" value="2026-27" required />
+            </div>
+            <div class="form-group">
+              <label for="ruleEffectiveFrom" data-i18n="effectiveFromLabel">Effective From Date *</label>
+              <input type="date" id="ruleEffectiveFrom" value="2026-04-01" required />
+            </div>
+            <div class="form-group">
+              <label for="ruleSourceType" data-i18n="ruleSourceTypeLabel">Verification Classification *</label>
+              <select id="ruleSourceType" required>
+                <option value="DEMO_PRESET">Demo / Configurable Template Preset</option>
+                <option value="OFFICIAL_VERIFIED_REF">Official Reference Schedule (Requires Citation)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ruleSourceCitation" data-i18n="ruleCitationLabel">Official Statute / Portal Citation or Demo Note *</label>
+            <input type="text" id="ruleSourceCitation" placeholder="Cite Act/Gazette/Portal or note that rates are demonstration parameters" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="rateResidential" data-i18n="rateResidentialLabel">Residential Rate (₹/sq.ft or %)</label>
+              <input type="number" step="0.01" min="0.01" id="rateResidential" required />
+            </div>
+            <div class="form-group">
+              <label for="rateMixed" data-i18n="rateMixedLabel">Mixed Use Rate (₹/sq.ft or %)</label>
+              <input type="number" step="0.01" min="0.01" id="rateMixed" required />
+            </div>
+            <div class="form-group">
+              <label for="rateCommercial" data-i18n="rateCommercialLabel">Commercial Rate (₹/sq.ft or %)</label>
+              <input type="number" step="0.01" min="0.01" id="rateCommercial" required />
+            </div>
+            <div class="form-group">
+              <label for="rateIndustrial" data-i18n="rateIndustrialLabel">Industrial Rate (₹/sq.ft or %)</label>
+              <input type="number" step="0.01" min="0.01" id="rateIndustrial" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="multRcc" data-i18n="multRccLabel">RCC Construction Multiplier</label>
+              <input type="number" step="0.05" min="0.5" id="multRcc" required />
+            </div>
+            <div class="form-group">
+              <label for="multSemi" data-i18n="multSemiLabel">Semi-Pucca Multiplier</label>
+              <input type="number" step="0.05" min="0.5" id="multSemi" required />
+            </div>
+            <div class="form-group">
+              <label for="multKutcha" data-i18n="multKutchaLabel">Kutcha Multiplier</label>
+              <input type="number" step="0.05" min="0.2" id="multKutcha" required />
+            </div>
+            <div class="form-group">
+              <label for="floorIncPct" data-i18n="floorIncPctLabel">Extra Floor Increment (%)</label>
+              <input type="number" step="1" min="0" id="floorIncPct" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="waterCessPct" data-i18n="waterCessPctLabel">Water &amp; Sanitation Cess (%)</label>
+              <input type="number" step="0.5" min="0" id="waterCessPct" required />
+            </div>
+            <div class="form-group">
+              <label for="fireCessPct" data-i18n="fireCessPctLabel">Street &amp; Fire Cess (%)</label>
+              <input type="number" step="0.5" min="0" id="fireCessPct" required />
+            </div>
+            <div class="form-group">
+              <label for="selfRebatePct" data-i18n="selfRebatePctLabel">Self-Occupied Rebate (%)</label>
+              <input type="number" step="0.5" min="0" max="50" id="selfRebatePct" required />
+            </div>
+            <div class="form-group">
+              <label for="latePenaltyPct" data-i18n="latePenaltyPctLabel">Overdue Late Penalty (% / month)</label>
+              <input type="number" step="0.5" min="0" max="25" id="latePenaltyPct" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="uavMonthsFactor" data-i18n="uavMonthsLabel">Annual Months Factor (e.g., 10 for BBMP UAV, 12 ARV)</label>
+              <input type="number" step="1" min="1" max="12" id="uavMonthsFactor" value="1" required />
+            </div>
+            <div class="form-group">
+              <label for="taxOnAnnualValRes" data-i18n="taxOnValResLabel">Base Tax % on Annual Value (e.g., 20% BBMP Res, 100% Direct)</label>
+              <input type="number" step="0.5" min="1" max="100" id="taxOnAnnualValRes" value="100" required />
+            </div>
+            <div class="form-group">
+              <label for="depPerYearPct" data-i18n="depPerYrLabel">Building Depreciation (% / year)</label>
+              <input type="number" step="0.25" min="0" max="10" id="depPerYearPct" value="0" required />
+            </div>
+            <div class="form-group">
+              <label for="arvRepairPct" data-i18n="arvRepairLabel">ARV Standard Repair Deduction (%)</label>
+              <input type="number" step="1" min="0" max="50" id="arvRepairPct" value="0" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="earlyRebatePct" data-i18n="earlyRebatePctLabel">Early Lump-Sum Rebate (%)</label>
+              <input type="number" step="0.5" min="0" max="25" id="earlyRebatePct" value="0" required />
+            </div>
+            <div class="form-group">
+              <label for="earlyRebateDeadline" data-i18n="earlyRebateDeadlineLabel">Early Rebate Cutoff Date</label>
+              <input type="date" id="earlyRebateDeadline" value="2026-05-31" />
+            </div>
+            <div class="form-group">
+              <label for="ruleDueDate" data-i18n="ruleDueDateLabel">Assessment Cycle Due Date</label>
+              <input type="date" id="ruleDueDate" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveTaxRulesBtn" data-i18n="saveTaxRulesBtn">Save &amp; Apply Tax Rules (New Version)</button>
+          </div>
+        </form>
+
+        <div class="card" style="margin-top: 18px;">
+          <div class="card-header">
+            <h3 data-i18n="ruleVersionsTitle">Versioned Tax Rules &amp; Historical Snapshots</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thVersionCode">Version Code</th>
+                  <th data-i18n="thMethod">Method</th>
+                  <th data-i18n="thEffective">Effective Dates</th>
+                  <th data-i18n="thSourceStatus">Source Classification</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ruleVersionsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 5: CITIZEN GRIEVANCES, CORRECTIONS & APPEALS
+           =============================================================== -->
+      <section id="tab-grievances" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="grievancesHeading">Citizen Grievances, Tax Correction &amp; Assessment Appeals</h2>
+            <p data-i18n="grievancesSub">Submit complaints, area/category correction requests, or formal assessment appeals and track application status.</p>
+          </div>
+        </div>
+
+        <div class="register-grid">
+          <form id="grievanceForm" class="card">
+            <h3 data-i18n="submitGrievanceTitle">Submit New Application</h3>
+            <div class="form-group">
+              <label for="grievanceType" data-i18n="appCategoryLabel">Application Category *</label>
+              <select id="grievanceType" required>
+                <option value="Grievance / Complaint">Grievance / Complaint</option>
+                <option value="Tax Correction Request">Tax Correction Request</option>
+                <option value="Tax Exemption Request">Tax Exemption Request</option>
+                <option value="Assessment Objection">Assessment Objection</option>
+                <option value="Assessment Appeal">Assessment Appeal</option>
+              </select>
+            </div>
+            <div class="form-group hidden" id="grievancePreDepositGroup">
+              <label for="grievancePreDeposit" data-i18n="preDepositLabel">Statutory Appeal Pre-Deposit Amount (₹, if applicable)</label>
+              <input type="number" id="grievancePreDeposit" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="grievancePropCode" data-i18n="grievancePropLabel">Property ID *</label>
+              <input type="text" id="grievancePropCode" placeholder="e.g., HTX-2026-102" required />
+            </div>
+            <div class="form-group">
+              <label for="grievanceSubject" data-i18n="subjectLabel">Subject *</label>
+              <input type="text" id="grievanceSubject" placeholder="Brief summary of request" required />
+            </div>
+            <div class="form-group">
+              <label for="grievanceDescription" data-i18n="descriptionLabel">Detailed Description *</label>
+              <textarea id="grievanceDescription" rows="4" placeholder="Explain the issue or requested correction..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="submitGrievanceBtn">Submit &amp; Generate Tracking No</button>
+          </form>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="grievanceTrackingTitle">Application Tracking &amp; Resolution</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thAppNo">Application No</th>
+                    <th data-i18n="thPropType">Property &amp; Type</th>
+                    <th data-i18n="thSubjectRemarks">Subject &amp; Remarks</th>
+                    <th data-i18n="thStatus">Status</th>
+                    <th data-i18n="thAction">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="grievancesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ownership Mutation Requests & Taxpayer Notice Replies -->
+        <div class="register-grid" style="margin-top: 20px;">
+          <form id="mutationForm" class="card">
+            <h3 data-i18n="submitMutationTitle">Ownership Mutation / Transfer Request</h3>
+            <p class="muted" data-i18n="mutationArrearsRuleNote">Requires registered deed reference. Approval requires all property tax arrears to be cleared.</p>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mutPropCode" data-i18n="grievancePropLabel">Property ID *</label>
+                <input type="text" id="mutPropCode" placeholder="e.g., HTX-2026-101" required />
+              </div>
+              <div class="form-group">
+                <label for="mutDeedRef" data-i18n="deedRefLabel">Registered Deed Reference No *</label>
+                <input type="text" id="mutDeedRef" placeholder="e.g., SUBREG-2026-8842" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mutProposedOwner" data-i18n="proposedOwnerLabel">New / Transferee Owner Name *</label>
+                <input type="text" id="mutProposedOwner" required />
+              </div>
+              <div class="form-group">
+                <label for="mutProposedPhone" data-i18n="phoneOptionalLabel">Mobile Number</label>
+                <input type="tel" id="mutProposedPhone" pattern="[0-9]{10}" placeholder="10 digits" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mutProposedEmail" data-i18n="emailLabel">Email Address</label>
+                <input type="email" id="mutProposedEmail" />
+              </div>
+              <div class="form-group">
+                <label for="mutReason" data-i18n="transferReasonLabel">Transfer Reason *</label>
+                <input type="text" id="mutReason" value="Registered Sale Deed Transfer" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="submitMutationBtn">Submit Mutation Application</button>
+          </form>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="mutationsTrackingTitle">Ownership Mutation Queue &amp; Status</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thMutationNo">Mutation No</th>
+                    <th data-i18n="thPropertyId">Property &amp; Deed</th>
+                    <th data-i18n="thOwners">Previous &rarr; Proposed Owner</th>
+                    <th data-i18n="thArrears">Arrears</th>
+                    <th data-i18n="thStatus">Status</th>
+                    <th data-i18n="thAction">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="mutationsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h3 data-i18n="municipalNoticesTitle">Property Tax Notices, Show-Cause &amp; Speaking Orders</h3>
+            <button type="button" class="btn btn-sm btn-primary hidden" id="openIssueNoticeModalBtn" data-i18n="issueNoticeBtn">+ Issue Notice / Order</button>
+          </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thNoticeNo">Notice No &amp; Type</th>
+                  <th data-i18n="thPropertyId">Property ID</th>
+                  <th data-i18n="thSubjectRemarks">Subject &amp; Details</th>
+                  <th data-i18n="thAmount">Diff. Amount</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="municipalNoticesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 6: REPORTS & PROTECTED AUDIT LOGS (Staff)
+           =============================================================== -->
+      <section id="tab-reports" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="reportsHeading">Municipal Reports &amp; Protected Audit Trail</h2>
+            <p data-i18n="reportsSub">Generate ward-wise, monthly/yearly, assessment, reconciliation, officer activity, and grievance reports with CSV &amp; PDF export.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-outline" id="exportReportCsvBtn" data-i18n="exportReportCsvBtn">Export Report CSV</button>
+            <button type="button" class="btn btn-primary" id="printReportPdfBtn" data-i18n="printReportPdfBtn">Print / Export PDF</button>
+          </div>
+        </div>
+
+        <div class="card filter-bar" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+          <select id="reportTypeSelect" aria-label="Select report type">
+            <option value="jurisdictions_summary" data-i18n="repJurisdictions">Pan-India Municipality Comparison</option>
+            <option value="methodology" data-i18n="repMethodology">Tax Methodology Breakdown (UAV/CV/ARV)</option>
+            <option value="ward" data-i18n="repWard" selected>Ward-wise Collection Report</option>
+            <option value="monthly" data-i18n="repMonthly">Monthly &amp; Yearly Tax Report</option>
+            <option value="pending" data-i18n="repPending">Pending &amp; Overdue Dues Report</option>
+            <option value="registrations" data-i18n="repRegistrations">Property Registration Report</option>
+            <option value="category" data-i18n="repCategory">Residential &amp; Commercial Tax Report</option>
+            <option value="assessments" data-i18n="repAssessments">Tax Assessment Report</option>
+            <option value="officer_activity" data-i18n="repOfficerActivity">Officer Activity Report</option>
+            <option value="reconciliation" data-i18n="repReconciliation">Payment Reconciliation Report</option>
+            <option value="grievances" data-i18n="repGrievances">Grievance &amp; Appeals Report</option>
+          </select>
+          <select id="reportJurisdictionFilter" aria-label="Filter report by municipality">
+            <option value="" data-i18n="allMunicipalitiesOpt">All Municipalities / ULBs</option>
+          </select>
+          <select id="reportYearFilter" aria-label="Filter report by assessment year">
+            <option value="" data-i18n="allYearsOpt">All Assessment Years</option>
+            <option value="2026-27">2026-27</option>
+            <option value="2025-26">2025-26</option>
+          </select>
+          <select id="reportMethodFilter" aria-label="Filter report by methodology">
+            <option value="" data-i18n="allMethodsOpt">All Methodologies</option>
+            <option value="UAV">UAV (Unit Area Value)</option>
+            <option value="CV">CV (Capital Value)</option>
+            <option value="ARV">ARV (Annual Rental Value)</option>
+          </select>
+          <input type="search" id="reportSearchInput" data-i18n-placeholder="reportSearchPlaceholder" placeholder="Filter report rows..." aria-label="Filter report rows" />
+          <button type="button" class="btn btn-outline" id="refreshReportBtn" data-i18n="generateReportBtn">Generate Report</button>
+        </div>
+
+        <div class="card" id="printableReportArea" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <h3 id="reportTitleHeading">Ward-wise Collection Report</h3>
+            <span class="muted-tag" id="reportGeneratedAt"></span>
+          </div>
+          <div class="table-wrap">
+            <table id="reportTable"></table>
+          </div>
+          <div id="reportPaginationBar" class="pagination-bar no-print"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="auditLogsTitle">Protected Audit &amp; Officer Activity Logs (Append-Only)</h3>
+            <span class="badge badge-paid" data-i18n="tamperProtected">Tamper-Protected</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable-th" data-sort-table="audit" data-sort-key="created_at"><span data-i18n="thTimestamp">Timestamp</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="audit" data-sort-key="actor_username"><span data-i18n="thActorRole">Actor &amp; Role</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="audit" data-sort-key="action_type"><span data-i18n="thAction">Action</span> <span class="sort-ind"></span></th>
+                  <th class="sortable-th" data-sort-table="audit" data-sort-key="entity_type"><span data-i18n="thEntity">Entity</span> <span class="sort-ind"></span></th>
+                  <th data-i18n="thSummary">Summary</th>
+                </tr>
+              </thead>
+              <tbody id="auditLogsBody"></tbody>
+            </table>
+          </div>
+          <div id="auditPaginationBar" class="pagination-bar"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB 7: SUPER ADMIN — USER ROLES & DATABASE BACKUP/RESTORE
+           =============================================================== -->
+      <section id="tab-admin" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2 data-i18n="adminHeading">Administration, Role Permissions &amp; Database Backup</h2>
+            <p data-i18n="adminSub">Manage municipal staff &amp; citizen roles, ward assignments, and export/restore database snapshots.</p>
+          </div>
+        </div>
+
+        <div class="register-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="adminUsersTitle">Registered Users &amp; Roles</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thUsernameName">Username &amp; Name</th>
+                    <th data-i18n="thEmail">Email</th>
+                    <th data-i18n="thRole">Role</th>
+                    <th data-i18n="thStatus">Status</th>
+                    <th data-i18n="thSave">Save</th>
+                  </tr>
+                </thead>
+                <tbody id="usersAdminTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-i18n="adminBackupTitle">Database Backup &amp; Restore</h3>
+            <p class="muted" data-i18n="adminBackupDesc">Download a full JSON snapshot of properties, payments, rules, grievances, and audit logs, or restore in offline mode.</p>
+            <div class="form-actions" style="margin-bottom: 18px;">
+              <button type="button" class="btn btn-primary" id="downloadBackupBtn" data-i18n="downloadBackupBtn">Download Full Backup (JSON)</button>
+              <button type="button" class="btn btn-outline-danger" id="resetDemoBtn" data-i18n="resetDemoBtn">Reset Demo Data</button>
+            </div>
+            <div class="form-group">
+              <label for="restoreBackupInput" data-i18n="restoreBackupLabel">Restore from Backup JSON File</label>
+              <input type="file" id="restoreBackupInput" accept="application/json,.json" />
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-header">
+            <h3 data-i18n="adminWardsTitle">Ward Management &amp; Tax Inspector Assignments</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thWardCodeName">Ward Code &amp; Name</th>
+                  <th data-i18n="thZone">Zone</th>
+                  <th data-i18n="thWardMultiplier">Ward Multiplier</th>
+                  <th data-i18n="thAssignedInspector">Assigned Tax Inspector</th>
+                  <th data-i18n="thSave">Save</th>
+                </tr>
+              </thead>
+              <tbody id="wardsAdminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="register-grid" style="margin-top: 20px;">
+          <form id="pubNoticeAdminForm" class="card">
+            <h3 data-i18n="pubNoticePublishTitle">Publish Portal Notice / Circular</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adminNoticeCat" data-i18n="categoryLabel">Category *</label>
+                <select id="adminNoticeCat" required>
+                  <option value="Announcement">Announcement</option>
+                  <option value="Notification">Notification</option>
+                  <option value="Assessment">Assessment</option>
+                  <option value="Payment Due">Payment Due</option>
+                  <option value="Rebate">Rebate</option>
+                  <option value="Rule Amendment">Rule Amendment</option>
+                  <option value="Circular">Circular</option>
+                  <option value="Maintenance">Maintenance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="adminNoticeVer" data-i18n="thSourceStatus">Source Classification *</label>
+                <select id="adminNoticeVer" required>
+                  <option value="DEMO_ANNOUNCEMENT">Demo / Prototype Announcement</option>
+                  <option value="OFFICIAL_VERIFIED">Verified Statutory Reference</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adminNoticeTitle" data-i18n="noticeTitleLabel">Notice Title *</label>
+                <input type="text" id="adminNoticeTitle" required />
+              </div>
+              <div class="form-group">
+                <label for="adminNoticeRef" data-i18n="refNoLabel">Circular / Ref. No *</label>
+                <input type="text" id="adminNoticeRef" placeholder="e.g., ULB/REV/2026/09" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adminNoticeAuth" data-i18n="issuingAuthorityLabel">Issuing Authority *</label>
+              <input type="text" id="adminNoticeAuth" value="Municipal Revenue Administration (Prototype)" required />
+            </div>
+            <div class="form-group">
+              <label for="adminNoticeSummary" data-i18n="noticeSummaryLabel">Notice Summary *</label>
+              <textarea id="adminNoticeSummary" rows="2" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="publishNoticeBtn">Publish Public Notice</button>
+          </form>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="adminPubNoticesTitle">Active Public Notices Queue</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thNoticeNo">Code &amp; Date</th>
+                    <th data-i18n="thTitle">Title &amp; Authority</th>
+                    <th data-i18n="thSourceStatus">Classification</th>
+                    <th data-i18n="thStatus">Active</th>
+                  </tr>
+                </thead>
+                <tbody id="adminNoticesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <div class="card-header">
+            <h3 data-i18n="adminHelpdeskTitle">Citizen Helpdesk Tickets &amp; Support Responses</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thTicketNo">Ticket No</th>
+                  <th data-i18n="thRequester">Requester &amp; Contact</th>
+                  <th data-i18n="thSubjectRemarks">Subject &amp; Query</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thAction">Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminHelpdeskBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="register-grid" style="margin-top: 20px;">
+          <form id="systemMastersForm" class="card">
+            <h3 data-i18n="systemMastersTitle">System Masters &amp; Dynamic Configurations</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="masterTypeSelect" data-i18n="masterTypeLabel">Master Type *</label>
+                <select id="masterTypeSelect" required>
+                  <option value="assessment_year">Assessment Year</option>
+                  <option value="property_category">Property Category</option>
+                  <option value="exemption_category">Exemption Category</option>
+                  <option value="system_setting">System Setting</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="masterCodeInput" data-i18n="masterCodeLabel">Master Code *</label>
+                <input type="text" id="masterCodeInput" placeholder="e.g., AY-2027-28" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="masterLabelInput" data-i18n="masterLabelText">Display Label *</label>
+                <input type="text" id="masterLabelInput" placeholder="e.g., 2027-28" required />
+              </div>
+              <div class="form-group">
+                <label for="masterConfigInput" data-i18n="masterConfigLabel">Config JSON (Optional)</label>
+                <input type="text" id="masterConfigInput" placeholder='{"discountPct":5}' />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="saveMasterBtn">Save System Master</button>
+          </form>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 data-i18n="mastersListTitle">Configured Portal Masters</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="thMasterType">Type</th>
+                    <th data-i18n="thMasterCode">Code &amp; Label</th>
+                    <th data-i18n="thConfig">Config</th>
+                    <th data-i18n="thStatus">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="systemMastersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer no-print">
+      <div class="container footer-inner">
+        <p><strong>Municipal Corporation — Department of Revenue &amp; Property Tax</strong> &bull; Digital House Tax Portal Prototype</p>
+        <p>Available in English, ಕನ್ನಡ &amp; हिन्दी &bull; Sandbox &amp; MySQL Supported</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       MODALS: PROPERTY DETAILS (Docs, Ownership, Assessments), PAYMENT SANDBOX,
+       OFFICIAL RECEIPT, GRIEVANCE REVIEW, GOOGLE LINK, DELETE CONFIRM
+       ===================================================================== -->
+  <!-- Property Details & Document Upload Modal -->
+  <div id="propertyDetailsModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="propDetailsTitle">
+    <div class="modal-card receipt-modal">
+      <div class="modal-header">
+        <h3 id="propDetailsTitle" data-i18n="propDetailsTitle">Property Dossier &amp; History</h3>
+        <button type="button" class="close-btn" id="closePropDetailsModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="propDetailsBody"></div>
+      <form id="uploadDocForm" class="doc-upload-box">
+        <h4 data-i18n="uploadDocHeading">Upload Property Document</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="docTypeSelect">Document Type</label>
+            <select id="docTypeSelect">
+              <option value="Sale / Ownership Deed">Sale / Ownership Deed</option>
+              <option value="Building Plan Approval">Building Plan Approval</option>
+              <option value="Owner ID Proof">Owner ID Proof</option>
+              <option value="Tax Exemption Proof">Tax Exemption Proof</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="docFileInput">Select File (PDF/Image)</label>
+            <input type="file" id="docFileInput" accept=".pdf,image/*" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" data-i18n="uploadDocBtn">Upload Document</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sandbox / Counter Payment Modal -->
+  <div id="paymentModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="paymentModalTitle" data-i18n="paymentModalTitle">Verified Property Tax Payment</h3>
+        <button type="button" class="close-btn" id="closePaymentModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="paymentForm">
+        <input type="hidden" id="payPropertyId" />
+        <div id="paymentSummary" class="payment-summary"></div>
+
+        <div class="form-group">
+          <label for="gatewayMode">Payment Channel *</label>
+          <select id="gatewayMode" required>
+            <option value="sandbox">Online Payment Gateway (Sandbox)</option>
+            <option value="counter">Municipal Cash Counter (Cashier/Officer Only)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="paymentMethod">Payment Method *</label>
+          <select id="paymentMethod" required>
+            <option value="UPI Sandbox (PhonePe / GPay / BHIM)">UPI Sandbox (PhonePe / GPay / BHIM)</option>
+            <option value="Debit / Credit Card Sandbox">Debit / Credit Card Sandbox</option>
+            <option value="Net Banking Sandbox">Net Banking Sandbox</option>
+            <option value="Municipal Counter Cash">Municipal Counter Cash</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="sandboxOtpGroup">
+          <label for="sandboxOtpInput">Sandbox Verification OTP * (Demo OTP: <code>1234</code>)</label>
+          <input type="text" id="sandboxOtpInput" placeholder="Enter 1234 to verify payment" maxlength="6" />
+        </div>
+
+        <div class="form-group">
+          <label for="payerRemarks">Remarks (Optional)</label>
+          <input type="text" id="payerRemarks" placeholder="e.g., Paid via Citizen Portal" />
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success" data-i18n="verifyConfirmPayBtn">Verify &amp; Confirm Payment</button>
+          <button type="button" class="btn btn-outline" id="cancelPaymentBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Official Printable Municipal Receipt Modal -->
+  <div id="receiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-card receipt-modal">
+      <div class="modal-header no-print">
+        <h3 id="receiptTitle" data-i18n="receiptTitle">Official Municipal Tax Receipt</h3>
+        <button type="button" class="close-btn" id="closeReceiptModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="receiptContent" class="receipt-sheet"></div>
+      <div class="form-actions no-print">
+        <button type="button" class="btn btn-primary" id="printReceiptBtn" data-i18n="printReceiptBtn">Download PDF / Print Receipt</button>
+        <button type="button" class="btn btn-outline" id="closeReceiptBtn2" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Officer Grievance Update Modal -->
+  <div id="grievanceReviewModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="grievanceReviewTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="grievanceReviewTitle" data-i18n="grievanceReviewTitle">Update Application Status</h3>
+        <button type="button" class="close-btn" id="closeGrievanceReviewModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="grievanceReviewForm">
+        <input type="hidden" id="reviewAppNo" />
+        <div class="form-group">
+          <label for="reviewStatusSelect">New Status</label>
+          <select id="reviewStatusSelect">
+            <option value="Submitted">Submitted</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Approved">Approved</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reviewRemarksInput">Officer Remarks</label>
+          <textarea id="reviewRemarksInput" rows="3" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="saveDecisionBtn">Save Decision</button>
+          <button type="button" class="btn btn-outline" id="cancelGrievanceReviewBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Account Linking Modal -->
+  <div id="googleLinkModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="googleLinkTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="googleLinkTitle" data-i18n="googleLinkTitle">Google Account Linking</h3>
+        <button type="button" class="close-btn" id="closeGoogleLinkModal" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-body-text" style="margin-bottom: 12px;">
+        Link your Google email to your account. For live Google OAuth 2.0 on <code>http://localhost</code>, add your OAuth Client ID in <code>config.js</code>.
+      </p>
+      <form id="googleLinkForm">
+        <div class="form-group">
+          <label for="googleLinkEmailInput">Google Email Address *</label>
+          <input type="email" id="googleLinkEmailInput" placeholder="yourname@gmail.com" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="saveGoogleLinkBtn">Save Google Link</button>
+          <button type="button" class="btn btn-outline" id="cancelGoogleLinkBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Municipal Officer Property Approval / Rejection Modal -->
+  <div id="propertyReviewModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="propReviewTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="propReviewTitle" data-i18n="propReviewTitle">Officer Property Verification</h3>
+        <button type="button" class="close-btn" id="closePropReviewModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="propertyReviewForm">
+        <input type="hidden" id="reviewPropId" />
+        <p id="reviewPropSummary" class="payment-summary"></p>
+        <div class="form-group">
+          <label for="reviewPropDecision">Decision *</label>
+          <select id="reviewPropDecision" required>
+            <option value="approve">Approve &amp; Activate Property</option>
+            <option value="reject">Reject Application</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reviewPropRemarks">Officer Remarks (Required if rejecting)</label>
+          <textarea id="reviewPropRemarks" rows="3" placeholder="Verification notes or rejection reason..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="submitDecisionBtn">Submit Decision</button>
+          <button type="button" class="btn btn-outline" id="cancelPropReviewBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tax Inspector Field Inspection & Recommendation Modal -->
+  <div id="inspectionModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="inspModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="inspModalTitle" data-i18n="inspModalTitle">Property Inspection &amp; Recommendation</h3>
+        <button type="button" class="close-btn" id="closeInspectionModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="inspectionForm">
+        <input type="hidden" id="inspPropId" />
+        <div class="form-group">
+          <label for="inspStatusSelect">Inspection Outcome *</label>
+          <select id="inspStatusSelect" required>
+            <option value="Verified">Verified (Matches Declaration)</option>
+            <option value="Discrepancy Found">Discrepancy Found</option>
+            <option value="Scheduled">Scheduled for Re-Inspection</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inspRecArea">Recommended Area (sq. ft.)</label>
+            <input type="number" id="inspRecArea" min="100" placeholder="Optional" />
+          </div>
+          <div class="form-group">
+            <label for="inspRecType">Recommended Category</label>
+            <select id="inspRecType">
+              <option value="">Keep Declared</option>
+              <option value="Residential">Residential</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Mixed Use">Mixed Use</option>
+              <option value="Industrial">Industrial</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inspRemarks">Inspection Remarks *</label>
+          <textarea id="inspRemarks" rows="3" placeholder="Site inspection findings &amp; assessment recommendation..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="saveInspectionBtn">Save Inspection Report</button>
+          <button type="button" class="btn btn-outline" id="cancelInspectionBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cashier Payment Reconciliation Modal -->
+  <div id="reconcileModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="reconModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="reconModalTitle" data-i18n="reconModalTitle">Cashier Payment Reconciliation</h3>
+        <button type="button" class="close-btn" id="closeReconcileModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="reconcileForm">
+        <input type="hidden" id="reconReceiptNo" />
+        <p id="reconSummary" class="payment-summary"></p>
+        <div class="form-group">
+          <label for="reconStatusSelect">Reconciliation Status *</label>
+          <select id="reconStatusSelect" required>
+            <option value="Reconciled">Reconciled (Bank/Counter Matched)</option>
+            <option value="Discrepancy">Discrepancy Flagged</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reconRemarks">Cashier Remarks *</label>
+          <input type="text" id="reconRemarks" value="Verified against municipal settlement batch" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-success" data-i18n="confirmReconBtn">Confirm Reconciliation</button>
+          <button type="button" class="btn btn-outline" id="cancelReconcileBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Refund Request Submission Modal -->
+  <div id="refundRequestModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="refundReqTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="refundReqTitle" data-i18n="refundReqTitle">Request Tax Payment Refund</h3>
+        <button type="button" class="close-btn" id="closeRefundRequestModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="refundRequestForm">
+        <input type="hidden" id="refundReqReceiptNo" />
+        <p id="refundReqSummary" class="payment-summary"></p>
+        <div class="form-group">
+          <label for="refundReqReason">Reason for Refund *</label>
+          <textarea id="refundReqReason" rows="3" placeholder="e.g., Excess assessment paid or duplicate settlement" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="submitRefundReqBtn">Submit Refund Request</button>
+          <button type="button" class="btn btn-outline" id="cancelRefundRequestBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Officer / Cashier Refund Review & Verified Settlement Modal -->
+  <div id="refundReviewModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="refundRevTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="refundRevTitle" data-i18n="refundRevTitle">Process Refund Request</h3>
+        <button type="button" class="close-btn" id="closeRefundReviewModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="refundReviewForm">
+        <input type="hidden" id="refundRevNo" />
+        <div class="form-group">
+          <label for="refundRevStatus">Next Status *</label>
+          <select id="refundRevStatus" required>
+            <option value="Under Review">Under Review</option>
+            <option value="Approved">Approved (Officer)</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Refunded">Refunded (Verified Settlement)</option>
+          </select>
+        </div>
+        <div id="refundSettlementGroup" class="hidden">
+          <div class="form-group">
+            <label for="refundSettlementRef">Bank / Sandbox Refund Transaction Ref *</label>
+            <input type="text" id="refundSettlementRef" placeholder="e.g., RFD-TXN-2026001" />
+          </div>
+          <div class="form-group">
+            <label for="refundSandboxOtp">Verified Confirmation OTP * (Demo OTP: <code>1234</code>)</label>
+            <input type="text" id="refundSandboxOtp" placeholder="Enter 1234 to confirm refund payout" maxlength="6" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="refundRevRemarks">Officer / Cashier Remarks *</label>
+          <textarea id="refundRevRemarks" rows="3" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="updateRefundBtn">Update Refund</button>
+          <button type="button" class="btn btn-outline" id="cancelRefundReviewBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-card modal-small">
+      <div class="modal-header">
+        <h3 id="deleteModalTitle" data-i18n="deleteModalTitle">Delete Property Record</h3>
+        <button type="button" class="close-btn" id="closeDeleteModal" aria-label="Close">&times;</button>
+      </div>
+      <p id="deleteConfirmText" class="modal-body-text"></p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn" data-i18n="confirmDeleteBtn">Yes, Delete</button>
+        <button type="button" class="btn btn-outline" id="cancelDeleteBtn" data-i18n="cancelBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Officer Mutation Review Modal -->
+  <div id="mutationReviewModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="mutRevTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="mutRevTitle" data-i18n="mutReviewTitle">Officer Ownership Mutation Decision</h3>
+        <button type="button" class="close-btn" id="closeMutationReviewModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="mutationReviewForm">
+        <input type="hidden" id="mutRevNo" />
+        <p id="mutRevSummary" class="payment-summary"></p>
+        <div class="form-group">
+          <label for="mutRevStatus">Decision *</label>
+          <select id="mutRevStatus" required>
+            <option value="Under Review">Under Review</option>
+            <option value="Approved">Approve Mutation (Requires Arrears Cleared)</option>
+            <option value="Rejected">Reject Mutation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mutRevRemarks">Officer Remarks *</label>
+          <textarea id="mutRevRemarks" rows="3" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="submitDecisionBtn">Submit Decision</button>
+          <button type="button" class="btn btn-outline" id="cancelMutationReviewBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Taxpayer Notice Reply Modal -->
+  <div id="noticeReplyModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="noticeReplyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="noticeReplyTitle" data-i18n="noticeReplyTitle">Submit Formal Reply to Municipal Notice</h3>
+        <button type="button" class="close-btn" id="closeNoticeReplyModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="noticeReplyForm">
+        <input type="hidden" id="replyNoticeNo" />
+        <p id="replyNoticeSummary" class="payment-summary"></p>
+        <div class="form-group">
+          <label for="replyNoticeText" data-i18n="taxpayerReplyLabel">Taxpayer Objection / Reply *</label>
+          <textarea id="replyNoticeText" rows="4" placeholder="Provide explanation or supporting reference..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="submitReplyBtn">Submit Reply</button>
+          <button type="button" class="btn btn-outline" id="cancelNoticeReplyBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Public Policy / Compliance Info Modal -->
+  <div id="policyInfoModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="policyModalTitle">Portal Policy Information</h3>
+        <button type="button" class="close-btn" id="closePolicyModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="policyModalBody" class="modal-body-text" style="line-height: 1.6;"></div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-primary" id="okPolicyModalBtn" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Officer Municipal Notice / Speaking Order Modal -->
+  <div id="issueNoticeModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="issueNoticeTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="issueNoticeTitle" data-i18n="issueNoticeModalTitle">Issue Property Tax Notice / Speaking Order</h3>
+        <button type="button" class="close-btn" id="closeIssueNoticeModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="issueNoticeForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="issueNoticePropId" data-i18n="grievancePropLabel">Property ID *</label>
+            <input type="text" id="issueNoticePropId" placeholder="e.g., HTX-2026-101" required />
+          </div>
+          <div class="form-group">
+            <label for="issueNoticeType" data-i18n="noticeTypeLabel">Notice Type *</label>
+            <select id="issueNoticeType" required>
+              <option value="Show Cause Notice">Show Cause Notice</option>
+              <option value="Revised Demand Notice">Revised Demand Notice</option>
+              <option value="Recovery Notice">Recovery Notice</option>
+              <option value="Speaking Order">Speaking Order</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="issueNoticeSubject" data-i18n="subjectLabel">Subject *</label>
+          <input type="text" id="issueNoticeSubject" required />
+        </div>
+        <div class="form-group">
+          <label for="issueNoticeBody" data-i18n="noticeBodyLabel">Official Notice Details / Order Text *</label>
+          <textarea id="issueNoticeBody" rows="3" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="issueNoticeDiffAmt" data-i18n="diffAmountLabel">Differential / Demand Addition (₹)</label>
+            <input type="number" id="issueNoticeDiffAmt" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="issueNoticeDueDate" data-i18n="replyDueDateLabel">Reply / Payment Due Date</label>
+            <input type="date" id="issueNoticeDueDate" />
+          </div>
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="issueNoticeApplyRevision" />
+          <label for="issueNoticeApplyRevision" data-i18n="applyRevisedDemandLabel">Add differential amount to active Tax Demand (if unpaid)</label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="submitIssueNoticeBtn">Issue Notice &amp; Notify Citizen</button>
+          <button type="button" class="btn btn-outline" id="cancelIssueNoticeBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Staff Helpdesk Ticket Response Modal -->
+  <div id="helpdeskReplyModal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="helpdeskReplyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="helpdeskReplyTitle" data-i18n="helpdeskReplyTitle">Respond to Citizen Helpdesk Ticket</h3>
+        <button type="button" class="close-btn" id="closeHelpdeskReplyModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="helpdeskReplyForm">
+        <input type="hidden" id="replyTicketNo" />
+        <p id="replyTicketSummary" class="payment-summary"></p>
+        <div class="form-group">
+          <label for="replyTicketStatus" data-i18n="thStatus">Ticket Status *</label>
+          <select id="replyTicketStatus" required>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="replyTicketResponse" data-i18n="staffResponseLabel">Official Staff Response *</label>
+          <textarea id="replyTicketResponse" rows="3" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-i18n="saveResponseBtn">Save Response</button>
+          <button type="button" class="btn btn-outline" id="cancelHelpdeskReplyBtn" data-i18n="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="translations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

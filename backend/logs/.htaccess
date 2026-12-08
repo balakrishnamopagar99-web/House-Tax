@@ -1,0 +1,2 @@
+# Deny all direct HTTP access to server error logs
+Require all denied
