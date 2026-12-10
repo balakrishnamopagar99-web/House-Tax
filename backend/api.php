@@ -44,14 +44,26 @@ session_set_cookie_params([
 ]);
 session_start();
 
-$DB_HOST = getenv('DB_HOST') ?: '127.0.0.1';
-$DB_PORT = getenv('DB_PORT') ?: '3306';
-$DB_NAME = getenv('DB_NAME') ?: 'digital_house_tax';
-$DB_USER = getenv('DB_USER') ?: 'root';
-$DB_PASS = getenv('DB_PASS') !== false ? (string)getenv('DB_PASS') : '';
-$DB_SSL = strtolower((string)(getenv('DB_SSL') ?: ''));
-$DB_SSL_CA = trim((string)(getenv('DB_SSL_CA') ?: ''));
-$GOOGLE_CLIENT_ID = getenv('GOOGLE_CLIENT_ID') ?: '';
+function getEnvSetting(string $key, string $default = ''): string {
+    $val = getenv($key);
+    if ($val === false && isset($_ENV[$key])) {
+        $val = (string)$_ENV[$key];
+    }
+    if ($val === false && isset($_SERVER[$key])) {
+        $val = (string)$_SERVER[$key];
+    }
+    return $val === false ? $default : (string)$val;
+}
+
+$DB_HOST = trim(getEnvSetting('DB_HOST', '127.0.0.1'));
+$DB_HOST = preg_replace('#^https?://#i', '', $DB_HOST);
+$DB_PORT = trim(getEnvSetting('DB_PORT', '3306'));
+$DB_NAME = trim(getEnvSetting('DB_NAME', 'digital_house_tax'));
+$DB_USER = trim(getEnvSetting('DB_USER', 'root'));
+$DB_PASS = getEnvSetting('DB_PASS', '');
+$DB_SSL = strtolower(trim(getEnvSetting('DB_SSL', '')));
+$DB_SSL_CA = trim(getEnvSetting('DB_SSL_CA', ''));
+$GOOGLE_CLIENT_ID = trim(getEnvSetting('GOOGLE_CLIENT_ID', ''));
 
 function logAppError(string $context, Throwable $e): void {
     $logDir = __DIR__ . DIRECTORY_SEPARATOR . 'logs';
@@ -60,6 +72,7 @@ function logAppError(string $context, Throwable $e): void {
     }
     $line = sprintf("[%s] [%s] %s\n", date('c'), $context, $e->getMessage());
     @file_put_contents($logDir . DIRECTORY_SEPARATOR . 'app.log', $line, FILE_APPEND);
+    @error_log('[DHT] ' . trim($line));
 }
 
 function jsonResponse(array $data, int $status = 200): void {
@@ -116,11 +129,22 @@ try {
     );
 } catch (Throwable $e) {
     logAppError('db_connect', $e);
+    $rawMsg = $e->getMessage();
+    $safeReason = 'Check host, port, credentials, and SSL.';
+    if (stripos($rawMsg, 'Access denied') !== false) {
+        $safeReason = 'Access denied (verify DB_USER ends with .root and DB_PASS matches TiDB password).';
+    } elseif (stripos($rawMsg, 'Unknown database') !== false) {
+        $safeReason = 'Unknown database (verify DB_NAME matches digital_house_tax).';
+    } elseif (stripos($rawMsg, 'SSL') !== false || stripos($rawMsg, 'TLS') !== false || stripos($rawMsg, 'certificate') !== false) {
+        $safeReason = 'TLS/SSL handshake failed (check DB_SSL=true / CA certificate).';
+    } elseif (stripos($rawMsg, 'timed out') !== false || stripos($rawMsg, 'refused') !== false || stripos($rawMsg, 'getaddrinfo') !== false) {
+        $safeReason = 'Network/DNS unreachable (verify DB_HOST and DB_PORT=4000).';
+    }
     jsonResponse([
         'ok' => false,
         'error' => ($DB_HOST === '127.0.0.1' || $DB_HOST === 'localhost')
             ? 'Database service unavailable. Start XAMPP MySQL and import backend/database/house_tax.sql.'
-            : 'Database service unavailable. Check cloud DB host, port, credentials, and TLS settings.',
+            : ('Database service unavailable. ' . $safeReason),
     ], 500);
 }
 
